@@ -4,7 +4,10 @@ import Link from 'next/link'
 
 const EASE = 'cubic-bezier(.22,.61,.36,1)'
 
-const CATS = [
+export type FaqCategory = { id: string; label: string }
+export type FaqItem = { cat: string; q: string; a: string }
+
+const CATS: FaqCategory[] = [
   { id: 'all',          label: 'All questions' },
   { id: 'installation', label: 'Installation' },
   { id: 'platform',     label: 'Platform & App' },
@@ -12,7 +15,7 @@ const CATS = [
   { id: 'coverage',     label: 'Coverage' },
 ]
 
-const ALL_FAQS = [
+const ALL_FAQS: FaqItem[] = [
   {
     cat: 'installation',
     q: 'How long does GPS device installation take?',
@@ -73,16 +76,27 @@ const ALL_FAQS = [
 // `title` lets a page use its own SEO heading; `schema` adds FAQPage JSON-LD.
 // Both default off so the other pages that share this section are unchanged
 // (the /faq page already outputs its own FAQPage markup).
+// `faqs` and `cats` let a page show its own questions and topics; without them
+// the shared set above is used. Topics with no questions are left out of the
+// sidebar, and the JSON-LD is built from the same list the page shows.
 export default function ServiceFAQ({
   title = 'Frequently asked questions',
   schema = false,
-}: { title?: string; schema?: boolean } = {}) {
+  faqs = ALL_FAQS,
+  cats = CATS,
+}: { title?: string; schema?: boolean; faqs?: FaqItem[]; cats?: FaqCategory[] } = {}) {
   const [activeCat, setActiveCat] = useState('all')
   const [openIdx,   setOpenIdx]   = useState<number>(0)
 
   const filtered = useMemo(
-    () => (activeCat === 'all' ? ALL_FAQS : ALL_FAQS.filter(f => f.cat === activeCat)),
-    [activeCat],
+    () => (activeCat === 'all' ? faqs : faqs.filter(f => f.cat === activeCat)),
+    [activeCat, faqs],
+  )
+  const topics = useMemo(
+    () => cats
+      .map(cat => ({ ...cat, count: cat.id === 'all' ? faqs.length : faqs.filter(f => f.cat === cat.id).length }))
+      .filter(cat => cat.count > 0),
+    [cats, faqs],
   )
 
   const handleCat = (id: string) => { setActiveCat(id); setOpenIdx(0) }
@@ -192,7 +206,7 @@ export default function ServiceFAQ({
         {schema && (
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ALL_FAQS.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) }}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) }}
           />
         )}
         <div style={{ maxWidth: 'var(--w-1120)', margin: '0 auto' }}>
@@ -235,19 +249,16 @@ export default function ServiceFAQ({
               >
                 Browse by topic
               </p>
-              {CATS.map(cat => {
-                const count = cat.id === 'all' ? ALL_FAQS.length : ALL_FAQS.filter(f => f.cat === cat.id).length
-                return (
-                  <button
-                    key={cat.id}
-                    className={`sfq-cat${activeCat === cat.id ? ' on' : ''}`}
-                    onClick={() => handleCat(cat.id)}
-                  >
-                    <span>{cat.label}</span>
-                    <span className="sfq-badge">{count}</span>
-                  </button>
-                )
-              })}
+              {topics.map(cat => (
+                <button
+                  key={cat.id}
+                  className={`sfq-cat${activeCat === cat.id ? ' on' : ''}`}
+                  onClick={() => handleCat(cat.id)}
+                >
+                  <span>{cat.label}</span>
+                  <span className="sfq-badge">{cat.count}</span>
+                </button>
+              ))}
             </div>
 
             {/* FAQ list */}
