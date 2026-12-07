@@ -32,6 +32,12 @@ export type NewsItem = {
    *  image fills its frame edge-to-edge instead of pillarboxing inside a
    *  frame shaped for something else. */
   imageAspect?: string
+  /** Optional portrait image for phones (480px wide and below). The featured
+   *  slot shows it instead of `image` there, cropped to fill the card. */
+  mobileImage?: string
+  /** The mobile image's own width/height ratio (e.g. '1080 / 1800'), applied
+   *  as the card's aspect-ratio on phones. Required with mobileImage. */
+  mobileImageAspect?: string
   date: string
   /** Shown on video cards only. */
   duration?: string
@@ -100,9 +106,11 @@ export const NEWS_ITEMS: NewsItem[] = [
     title: 'LOCATOR at GITEX GLOBAL 2026',
     excerpt:
       'LOCATOR heads to GITEX GLOBAL 2026 in Dubai (7–11 Dec) to discuss industry-specific fleet management for construction, rental, FM and trading. Stand H15-5.',
-    image: '/newsroom/gitex-global.png',
+    image: '/newsroom/gitex-global-cover.webp',
     fit: 'contain',
     imageAspect: '1536 / 1024',
+    mobileImage: '/newsroom/gitex-global-cover-mobile.webp',
+    mobileImageAspect: '1080 / 1800',
     date: 'Nov 26, 2026',
     href: GITEX_2026_HREF,
     featured: true,

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import Image from 'next/image'
+import Image, { getImageProps } from 'next/image'
 import Link from 'next/link'
 import NewsroomRail from './NewsroomRail'
 // import SocialCard from './SocialCard'
@@ -153,6 +153,34 @@ function StaticCard({ item, size = 'md' }: { item: NewsItem; size?: 'md' | 'lg' 
         <p className="nrb-card-excerpt">{item.excerpt}</p>
       </div>
     </div>
+  )
+}
+
+/** Phones get the featured item's portrait `mobileImage`, when it has one. */
+const HERO_MOBILE_QUERY = '(max-width: 480px)'
+
+/**
+ * Featured image with art direction: the portrait mobileImage on phones, the
+ * regular image everywhere else. One <img>, so only the matching file loads.
+ */
+function HeroPicture({ item }: { item: NewsItem & { mobileImage: string } }) {
+  const {
+    props: { srcSet: mobileSrcSet },
+  } = getImageProps({ src: item.mobileImage, alt: '', fill: true, sizes: '100vw' })
+  const { props } = getImageProps({
+    src: item.image,
+    alt: '',
+    fill: true,
+    sizes: '(max-width: 1040px) 100vw, 880px',
+    loading: 'eager',
+    fetchPriority: 'high',
+    style: { objectFit: item.fit ?? 'cover' },
+  })
+  return (
+    <picture>
+      <source media={HERO_MOBILE_QUERY} srcSet={mobileSrcSet} sizes="100vw" />
+      <img {...props} alt="" />
+    </picture>
   )
 }
 
@@ -315,6 +343,13 @@ export default function NewsroomBoard() {
         }
         .nrb-hero-card:hover { transform: translateY(-3px); box-shadow: 0 24px 50px -22px rgba(11,18,32,.5); }
         .nrb-hero-card img { object-fit: cover; transition: transform .5s ${EASE}; }
+        /* Phones: a featured item with a mobileImage takes that image's portrait
+           shape (set inline as --nrb-hero-mobile-ar) and fills it edge to edge.
+           !important beats the inline desktop aspect-ratio and object-fit. */
+        @media (max-width: 480px) {
+          .nrb-hero-card[data-mobile-image] { aspect-ratio: var(--nrb-hero-mobile-ar) !important; min-height: 0; }
+          .nrb-hero-card[data-mobile-image] img { object-fit: cover !important; }
+        }
         .nrb-hero-card:hover img { transform: scale(1.04); }
         .nrb-hero-scrim {
           position: absolute; inset: 0; z-index: 1;
@@ -489,16 +524,26 @@ export default function NewsroomBoard() {
                 <Link
                   href={featured.href}
                   className="nrb-hero-card"
-                  style={featured.fit === 'contain' && featured.imageAspect ? { aspectRatio: featured.imageAspect } : undefined}
+                  data-mobile-image={featured.mobileImage ? '' : undefined}
+                  style={{
+                    ...(featured.fit === 'contain' && featured.imageAspect ? { aspectRatio: featured.imageAspect } : {}),
+                    ...(featured.mobileImage && featured.mobileImageAspect
+                      ? ({ '--nrb-hero-mobile-ar': featured.mobileImageAspect } as React.CSSProperties)
+                      : {}),
+                  }}
                 >
-                  <Image
-                    src={featured.image}
-                    alt=""
-                    fill
-                    priority
-                    style={{ objectFit: featured.fit ?? 'cover' }}
-                    sizes="(max-width: 1040px) 100vw, 880px"
-                  />
+                  {featured.mobileImage ? (
+                    <HeroPicture item={{ ...featured, mobileImage: featured.mobileImage }} />
+                  ) : (
+                    <Image
+                      src={featured.image}
+                      alt=""
+                      fill
+                      priority
+                      style={{ objectFit: featured.fit ?? 'cover' }}
+                      sizes="(max-width: 1040px) 100vw, 880px"
+                    />
+                  )}
                   <div className="nrb-hero-scrim" />
                   <div className="nrb-hero-content">
                     <span className="nrb-hero-chip">Featured Story</span>
