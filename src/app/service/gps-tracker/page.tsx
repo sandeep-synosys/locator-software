@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { siteConfig } from '@/config/site'
+import dynamic from 'next/dynamic'
 import ScrollReveal from '@/components/software/ScrollReveal'
 import GpsTrackerHero from '@/components/service/gps-tracker/GpsTrackerHero'
 import GpsTrackerData from '@/components/service/gps-tracker/GpsTrackerData'
@@ -14,6 +15,11 @@ import SoftwareBlog from '@/components/software/SoftwareBlog'
 import SoftwareCTA from '@/components/software/SoftwareCTA'
 import Footer from '@/components/layouts/Footer'
 import WhoWeAreNumbers from '@/components/about/who-we-are/WhoWeAreNumbers'
+import { GPS_TRACKER_FAQS, GPS_TRACKER_FAQ_CATS } from '@/components/service/gps-tracker/gps-tracker-faqs'
+
+// Below-the-fold and self-contained, so its client JS goes in its own chunk.
+// SSR stays on — the HTML is still server-rendered, so there is no pop-in.
+const ServiceFAQ = dynamic(() => import('@/components/service/ServiceFAQ'))
 
 export const metadata: Metadata = {
   // Absolute: the brief's title already names the brand, so skip the "| LOCATOR" template.
@@ -73,6 +79,7 @@ export default function GpsTrackerPage() {
       />
       <DeviceCarousel title="Compatible Tracking Hardware" deviceHeadings={false} />
       <SoftwareBlog tag="GPS Tracking" />
+      <ServiceFAQ title="GPS Tracker FAQs" faqs={GPS_TRACKER_FAQS} cats={GPS_TRACKER_FAQ_CATS} schema />
       <SoftwareCTA />
       <Footer />
     </main>
