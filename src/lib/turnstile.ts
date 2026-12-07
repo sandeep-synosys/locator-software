@@ -4,6 +4,7 @@ export type TurnstileAction =
   | "contact"
   | "quote"
   | "demo"
+  | "gitex_demo"
   | "quick_contact"
   | "career_application";
 
