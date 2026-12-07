@@ -164,6 +164,7 @@ test('each delivery entry point denies invalid verification and sends only after
   const handlers = [
     ['src/app/actions/send-quote-email.ts', 'sendQuoteEmail', 'quote-request', 'quoteRequestTemplate', 'quote'],
     ['src/app/actions/send-demo-email.ts', 'sendDemoEmail', 'demo-request', 'demoRequestTemplate', 'demo'],
+    ['src/app/actions/send-gitex-demo-email.ts', 'sendGitexDemoEmail', 'demo-request', 'demoRequestTemplate', 'gitex_demo'],
     ['src/app/actions/send-quick-contact.ts', 'sendQuickContact', 'quick-message', 'quickMessageTemplate', 'quick_contact'],
     ['src/app/api/contact/route.ts', 'POST', 'contact-message', 'contactMessageTemplate', 'contact'],
     ['src/app/api/career-application/route.ts', 'POST', 'career-application', 'careerApplicationTemplate', 'career_application'],
@@ -204,6 +205,7 @@ test('Cloudflare outage blocks every mail entry point', async () => {
   for (const [file, fn, template, templateFn] of [
     ['send-quote-email', 'sendQuoteEmail', 'quote-request', 'quoteRequestTemplate'],
     ['send-demo-email', 'sendDemoEmail', 'demo-request', 'demoRequestTemplate'],
+    ['send-gitex-demo-email', 'sendGitexDemoEmail', 'demo-request', 'demoRequestTemplate'],
     ['send-quick-contact', 'sendQuickContact', 'quick-message', 'quickMessageTemplate'],
   ]) {
     const handler = load(`src/app/actions/${file}.ts`, { ...mocks,

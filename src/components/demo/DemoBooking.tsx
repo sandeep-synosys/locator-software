@@ -4,6 +4,7 @@ import TurnstileField from "@/components/common/TurnstileField";
 import PrivacyNotice from "@/components/common/PrivacyNotice";
 import { DemoFormState, sendDemoEmail } from "@/app/actions/send-demo-email";
 import { trackLeadSubmission } from "@/lib/analytics";
+import type { TurnstileAction } from "@/lib/turnstile";
 import { useActionState, useEffect, useMemo, useRef, useState } from "react";
 
 const EASE = "cubic-bezier(.22,.61,.36,1)";
@@ -228,7 +229,17 @@ const keyOf = (d: Date) =>
 const longLabel = (d: Date) =>
   `${WEEKDAYS_LONG[d.getDay()]}, ${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
 
-export default function DemoBooking() {
+type DemoBookingProps = {
+  /** Server action that receives the form. Defaults to the regular demo request. */
+  action?: typeof sendDemoEmail;
+  /** Turnstile label checked by that action on the server. */
+  turnstileAction?: Extract<TurnstileAction, "demo" | "gitex_demo">;
+};
+
+export default function DemoBooking({
+  action = sendDemoEmail,
+  turnstileAction = "demo",
+}: DemoBookingProps = {}) {
   const [today, setToday] = useState<Date | null>(null);
   const [view, setView] = useState<{ y: number; m: number } | null>(null);
   const [windowStart, setWindowStart] = useState<Date | null>(null);
@@ -238,7 +249,7 @@ export default function DemoBooking() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const initialState: DemoFormState = { success: false };
   const [state, formAction, isPending] = useActionState(
-    sendDemoEmail,
+    action,
     initialState
   );
   const lastTrackedState = useRef<DemoFormState | null>(null);
@@ -564,7 +575,7 @@ export default function DemoBooking() {
 
 
                   <PrivacyNotice>We use your details to arrange your demo.</PrivacyNotice>
-                <TurnstileField action="demo" onTokenChange={setTurnstileToken} resetKey={state} />
+                <TurnstileField action={turnstileAction} onTokenChange={setTurnstileToken} resetKey={state} />
                   <button
                     type="submit"
                     className="db-submit"
