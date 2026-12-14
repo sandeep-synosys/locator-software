@@ -13,6 +13,7 @@ import {
   CATEGORY_LABEL,
   EVENT_ITEMS,
   EVENTS_BASE,
+  GALLERY_ITEMS,
   hasPage,
   MEDIA_MENTIONS,
   NEWS_ITEMS,
@@ -125,7 +126,7 @@ function Card({ item, size = 'md' }: { item: NewsItem; size?: 'md' | 'lg' }) {
         <span className="nrb-card-date">{item.date}</span>
         <h3 className="nrb-card-title">{item.title}</h3>
         <p className="nrb-card-excerpt">{item.excerpt}</p>
-        <span className="nrb-card-more">Read More →</span>
+        <span className="nrb-card-more">{item.cta ?? 'Read More →'}</span>
       </div>
     </Shell>
   )
@@ -222,6 +223,7 @@ export default function NewsroomBoard() {
   // filter runs over depends on which tab is active.
   const pool = useMemo(() => {
     if (tab === 'blog') return BLOG_POSTS
+    if (tab === 'gallery') return GALLERY_ITEMS
     if (tab === 'all') return NEWS_ITEMS
     if (tab === 'events') return EVENT_ITEMS
     return NEWS_ITEMS.filter((i) => i.category === tab)
@@ -668,6 +670,12 @@ export default function NewsroomBoard() {
                 <Link href={BLOG_BASE} className="nrb-viewall">
                   View all articles →
                 </Link>
+              </div>
+            )}
+
+            {tab === 'gallery' && (
+              <div className="nrb-section-head">
+                <h2>Photo galleries</h2>
               </div>
             )}
 
