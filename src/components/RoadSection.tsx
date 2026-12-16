@@ -217,7 +217,8 @@ export default function RoadSection() {
       <div className="absolute inset-0" style={{ zIndex: 1 }}>
         <Image
           src="/home/road/road.png"
-          alt=""
+          alt="Curved road where LOCATOR-tracked vehicles drive"
+          aria-hidden="true"
           fill
           className="object-cover object-top"
           sizes="100vw"
@@ -387,7 +388,8 @@ export default function RoadSection() {
               >
                 <Image
                   src="/home/road/gps-pin.svg"
-                  alt=""
+                  alt="GPS location pin"
+                  aria-hidden="true"
                   width={v.pinSize}
                   height={v.pinSize}
                 />
@@ -630,7 +632,7 @@ export default function RoadSection() {
               transform: hoveredPin === 'scooter' ? 'scale(1.18) translateY(-4px)' : 'scale(1)',
             }}
           >
-            <Image src="/home/road/gps-pin.svg" alt="" width={60} height={60} />
+            <Image src="/home/road/gps-pin.svg" alt="GPS location pin" aria-hidden="true" width={60} height={60} />
           </div>
 
           {tooltipsEnabled && hoveredPin === 'scooter' && (

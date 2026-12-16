@@ -351,7 +351,8 @@ export default function HeroSection() {
       >
         <Image
           src="/home/hero/sky.png"
-          alt=""
+          alt="Soft haze in the sky above the Dubai skyline"
+          aria-hidden="true"
           width={4034}
           height={2094}
           sizes="(max-width: 640px) 1px, 28vw"
@@ -380,7 +381,8 @@ export default function HeroSection() {
       >
         <Image
           src="/home/hero/sky.png"
-          alt=""
+          alt="Soft haze in the sky above the Dubai skyline"
+          aria-hidden="true"
           width={4034}
           height={2094}
           sizes="(max-width: 640px) 1px, 24vw"
@@ -466,7 +468,8 @@ export default function HeroSection() {
       <div className="hero-cloud-wrap">
         <Image
           src="/home/hero/cloud.svg"
-          alt=""
+          alt="Cloud drifting over the Dubai skyline"
+          aria-hidden="true"
           width={1920}
           height={1080}
           style={{ opacity: 0.7, width: 'clamp(180px, 30vw, max(400px, min(26vw, 46vh, 620px)))', height: 'auto' }}
@@ -509,7 +512,7 @@ export default function HeroSection() {
         <div className="hero-mobile-road-surface">
           <Image
             src="/home/road/road-mobile.png"
-            alt=""
+            alt="Curved road where LOCATOR-tracked vehicles drive"
             fill
             sizes="(max-width: 640px) 100vw, 1px"
             className="hero-mobile-road"
@@ -519,7 +522,7 @@ export default function HeroSection() {
           <div key={vehicle.id} className={`hero-mobile-vehicle hero-mobile-${vehicle.id}`}>
             <Image
               src="/home/road/gps-pin.svg"
-              alt=""
+              alt="GPS location pin"
               width={64}
               height={80}
               className="hero-mobile-pin"

@@ -150,7 +150,7 @@ export default function GitexHero() {
 
           <div className="gxh-facts">
             <div className="gxh-fact">
-              <Image src={`${GITEX_ASSETS}/icon-calendar.png`} alt="" width={156} height={156} />
+              <Image src={`${GITEX_ASSETS}/icon-calendar.png`} alt="Calendar icon" aria-hidden="true" width={156} height={156} />
               <div>
                 <span className="gxh-fact-main">{GITEX_EVENT.dates}</span>
                 <span className="gxh-fact-sub">{GITEX_EVENT.venue}</span>
@@ -159,14 +159,14 @@ export default function GitexHero() {
             <span className="gxh-divider" aria-hidden="true" />
             <div className="gxh-place">
               <div className="gxh-fact">
-                <Image src={`${GITEX_ASSETS}/icon-stand.png`} alt="" width={148} height={129} />
+                <Image src={`${GITEX_ASSETS}/icon-stand.png`} alt="Exhibition stand icon" aria-hidden="true" width={148} height={129} />
                 <div>
                   <span className="gxh-fact-label">Stand no.</span>
                   <span className="gxh-fact-main">{GITEX_EVENT.stand}</span>
                 </div>
               </div>
               <div className="gxh-fact">
-                <Image src={`${GITEX_ASSETS}/icon-location.png`} alt="" width={103} height={121} />
+                <Image src={`${GITEX_ASSETS}/icon-location.png`} alt="Location pin icon" aria-hidden="true" width={103} height={121} />
                 <div>
                   <span className="gxh-fact-label">Hall no.</span>
                   <span className="gxh-fact-main">{GITEX_EVENT.hall}</span>
