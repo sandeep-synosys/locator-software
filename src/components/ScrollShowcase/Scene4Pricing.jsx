@@ -962,7 +962,7 @@ export default forwardRef(function Scene4Pricing(_props, ref) {
           {/* Start this hidden layer before the section reaches the viewport. */}
           <Image
             src="/showcase/video-telematics-dashboard.webp"
-            alt="Video telematics dashboard"
+            alt="LOCATOR video telematics dashboard with live road and cabin camera feeds"
             fill
             sizes={`${FW}px`}
             style={{ objectFit:'contain', objectPosition:'left top' }}
@@ -993,7 +993,7 @@ export default forwardRef(function Scene4Pricing(_props, ref) {
       >
         <Image
           src="/showcase/vehicle-hover-popup.webp"
-          alt="Vehicle hover popup"
+          alt="LOCATOR vehicle popup with a moving vehicle’s speed, time and address"
           fill
           sizes="250px"
           style={{ objectFit:'contain', objectPosition:'left top' }}

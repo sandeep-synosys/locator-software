@@ -154,7 +154,7 @@ export default function SmartIotHero() {
         <div className="si-photo" aria-hidden="true">
           <Image
             src="/services/smart-iot/hero.webp"
-            alt=""
+            alt="Connected trucks, machinery, a boat and IoT sensors linked to a central LOCATOR hub"
             fill
             priority
             sizes="(max-width: 768px) 68vw, (max-width: 1024px) 56vw, 1180px"

@@ -299,7 +299,7 @@ function MockupPrefetch() {
         <Image
           key={img.src}
           src={img.src}
-          alt=""
+          alt={img.alt}
           width={img.w}
           height={img.h}
           sizes={MOCKUP_SIZES}

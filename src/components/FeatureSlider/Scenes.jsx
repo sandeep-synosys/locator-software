@@ -807,7 +807,7 @@ const SceneTaskManager = forwardRef(function SceneTaskManager(_, ref) {
           <BrowserBar/>
           <div style={{ position:'relative', flex:1 }}>
             <Image src="/software/modules/task-manager/task-manager.webp"
-              alt="Task Manager" fill sizes={`${DT_W}px`}
+              alt="LOCATOR Task Manager with field teams, assigned jobs and task status on a map" fill sizes={`${DT_W}px`}
               style={{ objectFit:'contain', objectPosition:'left top' }}/>
           </div>
         </div>
@@ -942,7 +942,7 @@ const SceneExpense = forwardRef(function SceneExpense(_, ref) {
           <div style={{ position:'relative', width:'100%', aspectRatio:EXPENSE_AR, overflow:'hidden' }}>
             <Image
               src="/software/modules/expense-manager/expense-manager.webp"
-              alt="Expense Manager"
+              alt="LOCATOR Expense Manager list of driver expenses for maintenance, Salik tolls, fuel and food"
               width={1800}
               height={1076}
               sizes="(min-width:1600px) 45vw, (min-width:1024px) 38vw, 100vw"
@@ -969,7 +969,7 @@ const SceneExpense = forwardRef(function SceneExpense(_, ref) {
       >
         <Image
           src="/software/modules/expense-manager/expense-manager-mobile.webp"
-          alt="Expense Manager mobile"
+          alt="LOCATOR Expense Manager app history of toll, fuel and lunch payments"
           width={155}
           height={285}
           style={{
@@ -996,7 +996,7 @@ const SceneExpense = forwardRef(function SceneExpense(_, ref) {
       >
         <Image
           src="/software/modules/expense-manager/toll-payment-popup.png"
-          alt="Toll payment popup"
+          alt="Paid Salik toll record for Al Barsha Toll Gate, Dubai"
           fill sizes="300px"
           style={{ objectFit:'contain', objectPosition:'left top' }}
         />
@@ -1062,7 +1062,7 @@ const SceneInspection = forwardRef(function SceneInspection(_, ref) {
           <div style={{ position:'relative', width:'100%', aspectRatio:INSPECTION_AR, overflow:'hidden' }}>
             <Image
               src="/software/modules/inspection/inspection.webp"
-              alt="Inspection"
+              alt="LOCATOR inspection report with a car diagram, checklist and scratch records"
               width={1800}
               height={822}
               sizes="(min-width:1600px) 45vw, (min-width:1024px) 38vw, 100vw"
@@ -1089,7 +1089,7 @@ const SceneInspection = forwardRef(function SceneInspection(_, ref) {
       >
         <Image
           src="/software/modules/inspection/inspection-mobile.webp"
-          alt="Inspection mobile"
+          alt="LOCATOR Inspection app marking a scratch on a car’s side panel"
           width={155}
           height={285}
           style={{
@@ -1156,7 +1156,7 @@ const SceneFleet = forwardRef(function SceneFleet(_, ref) {
           <div style={{ position:'relative', width:'100%', aspectRatio:FLEET_AR, overflow:'hidden' }}>
             <Image
               src="/software/modules/fleet-manager/fleet-manager.webp"
-              alt="Fleet Manager"
+              alt="LOCATOR Fleet Manager service reminders for oil changes, brake inspections and tyre rotation"
               width={1600}
               height={858}
               sizes="(min-width:1600px) 45vw, (min-width:1024px) 38vw, 100vw"
@@ -1183,7 +1183,7 @@ const SceneFleet = forwardRef(function SceneFleet(_, ref) {
       >
         <Image
           src="/software/modules/fleet-manager/support-agent-popup.png"
-          alt="Sarah Support popup"
+          alt="Vehicle Sarah Support 98765 selected in the LOCATOR Fleet Manager"
           fill sizes="320px"
           style={{ objectFit:'contain', objectPosition:'left top' }}
         />

@@ -32,6 +32,9 @@ export const locatorVideoEmbed = (autoplay = true) =>
 export const LOCATOR_VIDEO_POSTER =
   'https://i.vimeocdn.com/video/2195617753-c46ca833c10ea3d904855ac59abd88982cf99767ed1f25342c404595a320c7c8-d_1280'
 
+/** Alt text for that thumbnail. */
+export const LOCATOR_VIDEO_POSTER_ALT = 'Thumbnail of the LOCATOR brand film on effective vehicle tracking'
+
 /** Permissions the embed needs; identical in both frames. */
 export const LOCATOR_VIDEO_ALLOW =
   'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share'

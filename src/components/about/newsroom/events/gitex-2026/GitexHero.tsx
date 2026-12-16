@@ -1,5 +1,5 @@
 import Image, { getImageProps } from 'next/image'
-import { GITEX_ASSETS, GITEX_EVENT } from './gitex-2026-data'
+import { GITEX_ASSETS, GITEX_BANNER_ALT, GITEX_EVENT } from './gitex-2026-data'
 import { GITEX_H1 } from './gitex-2026-content'
 
 /* GITEX GLOBAL 2026 hero: partner logos, the page H1 from the SEO brief
@@ -25,7 +25,7 @@ export default function GitexHero() {
   })
   const { props: bannerProps } = getImageProps({
     src: `${GITEX_ASSETS}/hero-banner.webp`,
-    alt: '',
+    alt: GITEX_BANNER_ALT,
     fill: true,
     sizes: '100vw',
     loading: 'eager',
@@ -122,7 +122,7 @@ export default function GitexHero() {
         <picture>
           <source media={`(max-width: ${MOBILE_HERO_MAX}px)`} srcSet={mobileSrcSet} sizes="100vw" />
           {/* eslint-disable-next-line @next/next/no-img-element -- art direction via getImageProps */}
-          <img {...bannerProps} alt="" />
+          <img {...bannerProps} alt={GITEX_BANNER_ALT} />
         </picture>
       </div>
 
@@ -150,7 +150,7 @@ export default function GitexHero() {
 
           <div className="gxh-facts">
             <div className="gxh-fact">
-              <Image src={`${GITEX_ASSETS}/icon-calendar.png`} alt="" width={156} height={156} />
+              <Image src={`${GITEX_ASSETS}/icon-calendar.png`} alt="Calendar icon" aria-hidden="true" width={156} height={156} />
               <div>
                 <span className="gxh-fact-main">{GITEX_EVENT.dates}</span>
                 <span className="gxh-fact-sub">{GITEX_EVENT.venue}</span>
@@ -159,14 +159,14 @@ export default function GitexHero() {
             <span className="gxh-divider" aria-hidden="true" />
             <div className="gxh-place">
               <div className="gxh-fact">
-                <Image src={`${GITEX_ASSETS}/icon-stand.png`} alt="" width={148} height={129} />
+                <Image src={`${GITEX_ASSETS}/icon-stand.png`} alt="Exhibition stand icon" aria-hidden="true" width={148} height={129} />
                 <div>
                   <span className="gxh-fact-label">Stand no.</span>
                   <span className="gxh-fact-main">{GITEX_EVENT.stand}</span>
                 </div>
               </div>
               <div className="gxh-fact">
-                <Image src={`${GITEX_ASSETS}/icon-location.png`} alt="" width={103} height={121} />
+                <Image src={`${GITEX_ASSETS}/icon-location.png`} alt="Location pin icon" aria-hidden="true" width={103} height={121} />
                 <div>
                   <span className="gxh-fact-label">Hall no.</span>
                   <span className="gxh-fact-main">{GITEX_EVENT.hall}</span>

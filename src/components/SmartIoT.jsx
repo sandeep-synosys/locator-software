@@ -39,6 +39,7 @@ const DEFAULT_FEATURES = [
       "LOCATOR's IoT GPS asset tracking helps UAE businesses monitor cargo containers, refrigerated trailers, yachts, and rental fleets with live location, movement history, and geofence alerts — reducing asset loss and resolving claims faster.",
     preview: "map",
     previewImage: "/real-time/map.webp",
+    previewAlt: "Live tracking map showing asset AST-21 in Al Quoz, Dubai, with its battery level and route",
     href: "/service/smart-iot#gps-asset-tracking",
     cta: "Explore GPS Asset Tracking",
   },
@@ -50,6 +51,7 @@ const DEFAULT_FEATURES = [
       "LOCATOR delivers industrial telematics and IoT equipment tracking with real-time usage, idle monitoring, and service alerts to improve uptime, safety, and job-site control.",
     preview: "telemetry",
     previewImage: "/real-time/graph.webp",
+    previewAlt: "IoT sensor dashboard with live temperature, fuel level and engine hours",
     href: "/service/smart-iot#iot-sensors",
     cta: "Explore IoT Sensors",
   },
@@ -61,6 +63,7 @@ const DEFAULT_FEATURES = [
       "LOCATOR delivers custom IoT sensors with real-time telemetry to monitor temperature, fuel, movement, and equipment health—improving compliance, reliability, and operational efficiency.",
     preview: "excavator",
     previewImage: "/real-time/percentage.webp",
+    previewAlt: "Excavator EXC-102 status card showing 78% utilisation and 65% fuel level",
     href: "/service/smart-iot#equipment-machinery",
     cta: "Explore Machinery Monitoring",
   },
@@ -306,7 +309,7 @@ function FeatureCard({ feature, delay }) {
 
       {/* Preview image area */}
       <div className="fc__preview">
-        <FeaturePreview type={feature.preview} customImage={feature.previewImage} />
+        <FeaturePreview type={feature.preview} customImage={feature.previewImage} customAlt={feature.previewAlt} />
       </div>
 
       {/* CTA — deep-links to this topic's block on the Smart IoT page */}
@@ -507,7 +510,7 @@ function FeatureIcon({ name }) {
 /* ─────────────────────────────────────────────────────────────────────────── */
 /* Feature Preview (placeholder visuals for each card)                         */
 /* ─────────────────────────────────────────────────────────────────────────── */
-function FeaturePreview({ type, customImage }) {
+function FeaturePreview({ type, customImage, customAlt = "" }) {
   // If user passes a custom image src, render that instead of the placeholder SVG
   //
   // Fetch before the section arrives, without preloading these offscreen
@@ -516,7 +519,7 @@ function FeaturePreview({ type, customImage }) {
     return (
       <ViewportNativeImage
         src={customImage}
-        alt=""
+        alt={customAlt}
         decoding="async"
         style={{
           width: "100%",

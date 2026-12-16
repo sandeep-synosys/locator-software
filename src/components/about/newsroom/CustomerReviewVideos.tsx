@@ -75,7 +75,7 @@ function FeaturedVideo({ v }: { v: NewsItem }) {
   return (
     <a {...watchLinkProps(v)} className="crv-feat">
       <span className="crv-feat-media">
-        <Image src={v.image} alt="" fill sizes="(max-width: 700px) 100vw, 520px" />
+        <Image src={v.image} alt={v.alt ?? ''} fill sizes="(max-width: 700px) 100vw, 520px" />
         {v.duration && <span className="crv-dur">{v.duration}</span>}
         <PlayButton />
       </span>
@@ -92,7 +92,7 @@ function CompactVideo({ v }: { v: NewsItem }) {
   return (
     <a {...watchLinkProps(v)} className="crv-vid">
       <span className="crv-vid-thumb">
-        <Image src={v.image} alt="" fill sizes="112px" />
+        <Image src={v.image} alt={v.alt ?? ''} fill sizes="112px" />
         {v.duration && <span className="crv-dur crv-dur--sm">{v.duration}</span>}
         <PlayButton small />
       </span>

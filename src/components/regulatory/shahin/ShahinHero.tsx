@@ -202,7 +202,7 @@ export default function ShahinHero() {
         <div className="shh-photo" aria-hidden="true">
           <Image
             src="/regulatory/shahin/shahin-banner.webp"
-            alt=""
+            alt="Container truck on a highway at sunset with port cranes in the distance"
             fill
             priority
             sizes="100vw"

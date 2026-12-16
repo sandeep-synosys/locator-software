@@ -4,6 +4,7 @@ import { useState } from 'react'
 import {
   LOCATOR_VIDEO_ALLOW,
   LOCATOR_VIDEO_POSTER,
+  LOCATOR_VIDEO_POSTER_ALT,
   LOCATOR_VIDEO_TITLE,
   locatorVideoEmbed,
 } from '@/components/locator-video'
@@ -34,7 +35,7 @@ export default function VideoTelematicsVideo() {
               the second or so Vimeo takes to boot. */}
           <img
             src={LOCATOR_VIDEO_POSTER}
-            alt=""
+            alt={LOCATOR_VIDEO_POSTER_ALT}
             style={{
               position: 'absolute', inset: 0, width: '100%', height: '100%',
               objectFit: 'cover', zIndex: 1, pointerEvents: 'none',

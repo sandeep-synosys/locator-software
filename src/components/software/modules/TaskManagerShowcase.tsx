@@ -410,7 +410,7 @@ function TMPhotoUpload() {
           {photos.map(p => (
             <div key={p.id} style={{ width: 52, height: 52, borderRadius: 8, overflow: 'hidden', position: 'relative', border: '1px solid #e2e8f0' }}>
               { /* eslint-disable-next-line @next/next/no-img-element */ }
-              <img src={p.url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
+              <img src={p.url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="Uploaded task photo" />
               <button onClick={(e) => { e.stopPropagation(); remove(p.id) }} style={{ position: 'absolute', top: 2, right: 2, width: 16, height: 16, borderRadius: '50%', background: 'rgba(0,0,0,0.5)', color: '#fff', border: 'none', cursor: 'pointer', fontSize: 'var(--f-9)', display: 'grid', placeItems: 'center', lineHeight: 1 }}>×</button>
             </div>
           ))}

@@ -120,7 +120,7 @@ export default function CareerHero() {
 
       <section className="ch-hero">
         <div className="ch-bg">
-          <Image src="/career/career-page.webp" alt="" fill priority sizes="100vw" />
+          <Image src="/career/career-page.webp" alt="Professional in a suit looking towards a modern office building at night" fill priority sizes="100vw" />
         </div>
         <div className="ch-scrim" />
         <div className="ch-glow" aria-hidden="true" />

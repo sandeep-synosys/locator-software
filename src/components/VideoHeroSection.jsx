@@ -5,6 +5,7 @@ import { ViewportNativeImage } from "@/components/common/ViewportImage";
 import {
   LOCATOR_VIDEO_ALLOW,
   LOCATOR_VIDEO_POSTER,
+  LOCATOR_VIDEO_POSTER_ALT,
   LOCATOR_VIDEO_TITLE,
   locatorVideoEmbed,
 } from "@/components/locator-video";
@@ -140,7 +141,7 @@ export default function VideoHeroSection({
             <ViewportNativeImage
               className={`vhs__video vhs__poster${ready ? " vhs__poster--hidden" : ""}`}
               src={poster}
-              alt=""
+              alt={LOCATOR_VIDEO_POSTER_ALT}
             />
 
             {playing && (

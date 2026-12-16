@@ -234,7 +234,7 @@ function MediaRow({
       <span className="nrx-media-thumb">
         <Image
           src={m.image}
-          alt=""
+          alt={m.alt ?? ''}
           fill
           sizes="132px"
         />

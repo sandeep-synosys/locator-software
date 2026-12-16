@@ -12,12 +12,14 @@ const CARDS = [
     tag: 'The Platform',
     title: 'Build the tech behind live fleet command',
     poster: '/shared/dashboard.png',
+    posterAlt: 'LOCATOR fleet platform with a vehicle list and a live map of Dubai',
     video: '/career/team-spotlight-1.mp4',
   },
   {
     tag: 'The Impact',
     title: 'Ship features that move real vehicles, in real time',
     poster: '/shared/live-showcase.png',
+    posterAlt: 'The LOCATOR platform showing live vehicle positions and customisable reports',
     video: '/career/team-spotlight-2.mp4',
   },
 ]
@@ -93,7 +95,7 @@ export default function CareerTeamSpotlight() {
                 {isPlaying ? (
                   <video src={c.video} autoPlay controls playsInline />
                 ) : (
-                  <Image src={c.poster} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
+                  <Image src={c.poster} alt={c.posterAlt} fill sizes="(max-width: 760px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
                 )}
 
                 <span className="cts-logo"><Image src="/brand/logo.png" alt="LOCATOR" fill sizes="96px" style={{ objectFit: 'contain', objectPosition: 'left' }} /></span>
