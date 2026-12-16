@@ -50,7 +50,7 @@ function SocialGridCard({ post }: { post: SocialPost }) {
   return (
     <a href={post.href} target="_blank" rel="noopener noreferrer" className="nrb-card nrb-card--social">
       <div className="nrb-card-media">
-        <Image src={post.image} alt="" fill sizes="(max-width: 700px) 100vw, 340px" />
+        <Image src={post.image} alt={post.alt ?? ''} fill sizes="(max-width: 700px) 100vw, 340px" />
         <span className="nrb-chip" style={{ background: net.color }}>{net.label}</span>
       </div>
       <div className="nrb-card-body">
@@ -169,7 +169,7 @@ function HeroPicture({ item }: { item: NewsItem & { mobileImage: string } }) {
   } = getImageProps({ src: item.mobileImage, alt: '', fill: true, sizes: '100vw' })
   const { props } = getImageProps({
     src: item.image,
-    alt: '',
+    alt: item.alt ?? '',
     fill: true,
     sizes: '(max-width: 1040px) 100vw, 880px',
     loading: 'eager',
@@ -179,7 +179,7 @@ function HeroPicture({ item }: { item: NewsItem & { mobileImage: string } }) {
   return (
     <picture>
       <source media={HERO_MOBILE_QUERY} srcSet={mobileSrcSet} sizes="100vw" />
-      <img {...props} alt="" />
+      <img {...props} alt={item.alt ?? ''} />
     </picture>
   )
 }
@@ -537,7 +537,7 @@ export default function NewsroomBoard() {
                   ) : (
                     <Image
                       src={featured.image}
-                      alt=""
+                      alt={featured.alt ?? ''}
                       fill
                       priority
                       style={{ objectFit: featured.fit ?? 'cover' }}
@@ -640,7 +640,7 @@ export default function NewsroomBoard() {
                 {MEDIA_MENTIONS.map((m) => (
                   <a key={m.id} href={m.href} target="_blank" rel="noopener noreferrer" className="nrb-card">
                     <div className="nrb-card-media">
-                      <Image src={m.image} alt="" fill sizes="(max-width: 700px) 100vw, 400px" />
+                      <Image src={m.image} alt={m.alt ?? ''} fill sizes="(max-width: 700px) 100vw, 400px" />
                       <span className="nrb-chip" style={{ background: '#475569' }}>{m.publication}</span>
                     </div>
                     <div className="nrb-card-body">

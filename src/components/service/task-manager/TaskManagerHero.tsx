@@ -148,7 +148,7 @@ export default function TaskManagerHero() {
         <div className="tm-photo" aria-hidden="true">
           <Image
             src="/services/task-manager-hero-banner.webp"
-            alt=""
+            alt="Operations manager reviewing field tasks on a desktop monitor in an office overlooking the city"
             fill
             priority
             sizes="100vw"

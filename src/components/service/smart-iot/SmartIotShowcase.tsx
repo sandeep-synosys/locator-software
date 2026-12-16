@@ -10,6 +10,7 @@ const BLOCKS = [
     title: 'GPS Asset Tracking',
     body: 'LOCATOR’s IoT GPS asset tracking helps UAE businesses monitor cargo containers, refrigerated trailers, tourism yachts, rental fleets, and fixed assets. With live location, movement history, and geofence alerts, companies reduce asset loss, improve delivery coordination, enhance driver and field-team control, and resolve claims faster with digital proof — making road operations smoother and stress-free.',
     image: '/services/smart-iot/gps-asset-tracking.webp',
+    imageAlt: 'Diesel generator on a work site, monitored with GPS asset tracking',
     imageW: 1672,
     imageH: 941,
   },
@@ -19,6 +20,7 @@ const BLOCKS = [
     title: 'Equipment & Heavy Machinery Monitoring',
     body: 'LOCATOR delivers industrial telematics and IoT equipment tracking for UAE construction and facility assets like bulldozers, JCBs, cranes, boom loaders, generators, and forklifts. With real-time usage, idle monitoring, condition audits, and automated service alerts, businesses improve equipment uptime, operator safety, fuel control, and job-site operations using one centralized dashboard.',
     image: '/services/smart-iot/equipment-machinery.webp',
+    imageAlt: 'Wheel loader filling a dump truck on a construction site',
     imageW: 1672,
     imageH: 941,
   },
@@ -28,6 +30,7 @@ const BLOCKS = [
     title: 'IoT Sensors & Telemetry Projects',
     body: 'LOCATOR delivers custom IoT sensors and real-time telemetry for UAE businesses, including cold-chain temperature tracking, fuel and liquid monitoring for fixed tanks, tilt sensors for concrete mix, door-status logs for cargo trucks, vibration analytics for heavy machines, and generator load tracking. This reduces failures, speeds issue resolution, improves compliance, and enables paperless, efficient field operations.',
     image: '/services/smart-iot/iot-sensors.webp',
+    imageAlt: 'Technician fitting an IoT sensor to a diesel fuel tank and reading it on a phone',
     imageW: 1619,
     imageH: 972,
   },
@@ -71,7 +74,7 @@ export default function SmartIotShowcase() {
                 </p>
               </div>
               <div className="sis-viz" data-reveal={i % 2 === 1 ? 'left' : 'right'}>
-                <Image src={b.image} alt={b.title} width={b.imageW} height={b.imageH} style={{ transition: `transform .5s ${EASE}` }} />
+                <Image src={b.image} alt={b.imageAlt} width={b.imageW} height={b.imageH} style={{ transition: `transform .5s ${EASE}` }} />
               </div>
             </div>
           </div>

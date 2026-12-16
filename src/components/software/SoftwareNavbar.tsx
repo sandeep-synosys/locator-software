@@ -315,7 +315,7 @@ export default function SoftwareNavbar() {
 
             {/* Right: flag + CTA + hamburger */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }} onMouseEnter={() => setActiveMenu(null)}>
-              <Image src="/flags/uae.svg" alt="UAE" width={28} height={28} className="swn-flag" style={{ borderRadius: '50%', display: 'block' }} />
+              <Image src="/flags/uae.svg" alt="UAE flag" width={28} height={28} className="swn-flag" style={{ borderRadius: '50%', display: 'block' }} />
               <button className="swn-cta" onClick={() => router.push('/get-a-quote')}>Get a quote</button>
 
               <button

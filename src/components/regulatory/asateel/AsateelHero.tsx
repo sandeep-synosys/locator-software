@@ -202,7 +202,7 @@ export default function AsateelHero() {
         <div className="asa-photo" aria-hidden="true">
           <Image
             src="/regulatory/asateel-certified/asteel.webp"
-            alt=""
+            alt="City skyline at sunset with traffic on a palm-lined highway"
             fill
             priority
             sizes="100vw"

@@ -15,21 +15,25 @@ const CARDS = [
     // A dark AI-camera frame like the other three — the light dashboard-UI
     // screenshot that was here read as a bright slab against the panel.
     image: '/services/industries-we-serve/transportation-and-logistics.webp',
+    alt: 'AI dashcam view of workers loading boxes into a cargo truck',
   },
   {
     title: 'Collision Prevention',
     desc: 'Analyse incidents with video evidence and deploy AI audible alerts to warn drivers instantly, reducing future collision risks.',
     image: '/services/industries-we-serve/field-services-and-recovery-vehicles.webp',
+    alt: 'AI camera view of a car secured on a recovery truck',
   },
   {
     title: 'Driver Monitoring',
     desc: 'AI driver monitoring detects drowsiness and distraction — yawning, eye closure, phone use, looking away — helping managers take proactive safety actions.',
     image: '/services/industries-we-serve/school-districtse.webp',
+    alt: 'AI bus camera view of a school bus driver and students on board',
   },
   {
     title: 'Cargo & Cost Savings',
     desc: 'Cut costs from accidents, insurance claims, vehicle damage, and fraud disputes with undeniable recorded proof that protects your business.',
     image: '/services/industries-we-serve/warehouse.webp',
+    alt: 'AI forklift camera view of a warehouse aisle with workers and a pallet load',
   },
 ]
 
@@ -210,7 +214,7 @@ export default function DashcamShowcase({
                 <div className="dc-media">
                   <Image
                     src={c.image}
-                    alt=""
+                    alt={c.alt}
                     fill
                     sizes="(max-width: 860px) 100vw, 60vw"
                     style={{ objectFit: 'contain' }}

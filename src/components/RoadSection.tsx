@@ -8,7 +8,7 @@ const vehicles = [
   {
     id: 'car',
     src: '/home/road/car.png',
-    alt: 'Car',
+    alt: 'Car tracked by LOCATOR GPS',
     width: 72,
     height: 47,
     bottom: '70%',
@@ -25,7 +25,7 @@ const vehicles = [
   {
     id: 'bus',
     src: '/home/road/bus.png',
-    alt: 'Bus',
+    alt: 'Bus tracked by LOCATOR GPS',
     width: 145,
     height: 85,
     bottom: '54%',
@@ -42,7 +42,7 @@ const vehicles = [
   {
     id: 'van',
     src: '/home/road/van.png',
-    alt: 'Van',
+    alt: 'Delivery van tracked by LOCATOR GPS',
     width: 105,
     height: 62,
     bottom: '54%',
@@ -60,7 +60,7 @@ const vehicles = [
     id: 'yacht',
     src: '/home/road/yacht-boat.png',
     waterSrc: '/home/road/water.png',
-    alt: 'Yacht',
+    alt: 'Yacht tracked by LOCATOR GPS',
     width: 106,
     height: 63,
     bottom: '84%',
@@ -77,7 +77,7 @@ const vehicles = [
   {
     id: 'generator',
     src: '/home/road/generator.png',
-    alt: 'Generator',
+    alt: 'Generator monitored as a tracked asset',
     width: 95,
     height: 95,
     bottom: 'calc(64% + 8px)',
@@ -94,7 +94,7 @@ const vehicles = [
   {
     id: 'truck',
     src: '/home/road/track.png',
-    alt: 'Truck',
+    alt: 'Box truck tracked by LOCATOR GPS',
     width: 144,
     height: 86,
     bottom: '64%',
@@ -217,7 +217,7 @@ export default function RoadSection() {
       <div className="absolute inset-0" style={{ zIndex: 1 }}>
         <Image
           src="/home/road/road.png"
-          alt="Road"
+          alt=""
           fill
           className="object-cover object-top"
           sizes="100vw"
@@ -289,7 +289,7 @@ export default function RoadSection() {
           >
             <Image
               src="/home/road/bike.png"
-              alt="Delivery Scooter"
+              alt="Delivery scooter tracked by LOCATOR GPS"
               width={182}
               height={153}
               className="object-contain"
@@ -387,7 +387,7 @@ export default function RoadSection() {
               >
                 <Image
                   src="/home/road/gps-pin.svg"
-                  alt="Tracker"
+                  alt=""
                   width={v.pinSize}
                   height={v.pinSize}
                 />
@@ -630,7 +630,7 @@ export default function RoadSection() {
               transform: hoveredPin === 'scooter' ? 'scale(1.18) translateY(-4px)' : 'scale(1)',
             }}
           >
-            <Image src="/home/road/gps-pin.svg" alt="Tracker" width={60} height={60} />
+            <Image src="/home/road/gps-pin.svg" alt="" width={60} height={60} />
           </div>
 
           {tooltipsEnabled && hoveredPin === 'scooter' && (

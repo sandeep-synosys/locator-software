@@ -1,5 +1,5 @@
 import Image, { getImageProps } from 'next/image'
-import { GITEX_ASSETS, GITEX_EVENT } from './gitex-2026-data'
+import { GITEX_ASSETS, GITEX_BANNER_ALT, GITEX_EVENT } from './gitex-2026-data'
 import { GITEX_H1 } from './gitex-2026-content'
 
 /* GITEX GLOBAL 2026 hero: partner logos, the page H1 from the SEO brief
@@ -25,7 +25,7 @@ export default function GitexHero() {
   })
   const { props: bannerProps } = getImageProps({
     src: `${GITEX_ASSETS}/hero-banner.webp`,
-    alt: '',
+    alt: GITEX_BANNER_ALT,
     fill: true,
     sizes: '100vw',
     loading: 'eager',
@@ -122,7 +122,7 @@ export default function GitexHero() {
         <picture>
           <source media={`(max-width: ${MOBILE_HERO_MAX}px)`} srcSet={mobileSrcSet} sizes="100vw" />
           {/* eslint-disable-next-line @next/next/no-img-element -- art direction via getImageProps */}
-          <img {...bannerProps} alt="" />
+          <img {...bannerProps} alt={GITEX_BANNER_ALT} />
         </picture>
       </div>
 

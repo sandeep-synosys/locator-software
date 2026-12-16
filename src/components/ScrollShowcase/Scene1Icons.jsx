@@ -1175,7 +1175,7 @@ export default forwardRef(function Scene1Icons(_props, ref) {
             layers still hidden by the timeline, without document preloads. */}
         <Image
           src="/showcase/mobile-app.webp"
-          alt="Mobile app interface"
+          alt="LOCATOR mobile app live view with a driver’s status and location details"
           fill
           sizes={`${PHONE_W}px`}
           style={{ objectFit:'cover', objectPosition:'center top' }}
@@ -1206,7 +1206,7 @@ export default forwardRef(function Scene1Icons(_props, ref) {
           {/* The big one — this is the panel that was visibly empty at scrollY 1800. */}
           <Image
             src="/showcase/desktop-dashboard.webp"
-            alt="Desktop dashboard interface"
+            alt="LOCATOR fleet dashboard with the vehicle list and a live map of Palm Jumeirah, Dubai"
             fill
             sizes={`${DT_W}px`}
             style={{ objectFit:'contain', objectPosition:'left top' }}
@@ -1243,7 +1243,7 @@ export default forwardRef(function Scene1Icons(_props, ref) {
       >
         <Image
           src="/showcase/vehicle-hover-popup.webp"
-          alt="Vehicle hover popup"
+          alt="LOCATOR vehicle popup with a moving vehicle’s speed, time and address"
           fill
           sizes="225px"
           style={{ objectFit:'contain', objectPosition:'left top' }}
@@ -1271,7 +1271,7 @@ export default forwardRef(function Scene1Icons(_props, ref) {
       >
         <Image
           src="/showcase/map-satellite-toggle.png"
-          alt="Map/Satellite toggle"
+          alt="Map and satellite view switch on the LOCATOR map"
           fill
           sizes="110px"
           style={{ objectFit:'contain', objectPosition:'left top' }}

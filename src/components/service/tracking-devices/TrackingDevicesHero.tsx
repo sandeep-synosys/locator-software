@@ -161,7 +161,7 @@ export default function TrackingDevicesHero() {
         <div className="td-photo" aria-hidden="true">
           <Image
             src="/services/tracking-devices-hero-banner.webp"
-            alt=""
+            alt="Connected tracking devices glowing on a digital platform"
             fill
             priority
             sizes="100vw"

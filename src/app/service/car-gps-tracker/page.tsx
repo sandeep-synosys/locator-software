@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: siteConfig.name,
     locale: siteConfig.locale,
-    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: 'Car GPS Tracker UAE – Fuel, Location & Alerts | LOCATOR' }],
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: siteConfig.ogImageAlt }],
   },
   twitter: {
     card: 'summary_large_image',

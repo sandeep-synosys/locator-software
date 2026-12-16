@@ -98,7 +98,7 @@ export default function VideoTelematicsHero() {
           <div className="vt-hero-bg" aria-hidden="true">
             <Image
               src="/services/dashcam-hero-banner.webp"
-              alt=""
+              alt="Dashcam snapshots of roads, vehicles and drivers"
               fill
               priority
               sizes="100vw"

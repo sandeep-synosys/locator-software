@@ -244,7 +244,7 @@ export default function GitexTeamCarousel() {
     >
       <Image
         src={m.image}
-        alt={clone ? '' : altFor(m)}
+        alt={altFor(m)}
         width={1081}
         height={1350}
         sizes="(max-width: 620px) 86vw, (max-width: 980px) 45vw, 360px"

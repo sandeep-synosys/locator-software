@@ -4,6 +4,7 @@ import { useState } from 'react'
 import {
   LOCATOR_VIDEO_ALLOW,
   LOCATOR_VIDEO_POSTER,
+  LOCATOR_VIDEO_POSTER_ALT,
   LOCATOR_VIDEO_TITLE,
   locatorVideoEmbed,
 } from '@/components/locator-video'
@@ -51,7 +52,7 @@ export default function WhoWeAreVideo() {
             >
               <img
                 src={LOCATOR_VIDEO_POSTER}
-                alt=""
+                alt={LOCATOR_VIDEO_POSTER_ALT}
                 style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
               />
               <span style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: 'rgba(15,17,23,.28)' }}>
