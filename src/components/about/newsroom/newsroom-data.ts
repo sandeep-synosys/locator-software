@@ -106,10 +106,10 @@ export const NEWS_ITEMS: NewsItem[] = [
     title: 'LOCATOR at GITEX GLOBAL 2026',
     excerpt:
       'LOCATOR heads to GITEX GLOBAL 2026 in Dubai (7–11 Dec) to discuss industry-specific fleet management for construction, rental, FM and trading. Stand H15-5.',
-    image: '/newsroom/gitex-global-cover.webp',
+    image: '/newsroom/locator-gitex-global-2026.webp',
     fit: 'contain',
     imageAspect: '1536 / 1024',
-    mobileImage: '/newsroom/gitex-global-cover-mobile.webp',
+    mobileImage: '/newsroom/locator-gitex-global-2026.webp',
     mobileImageAspect: '1080 / 1800',
     date: 'Nov 26, 2026',
     href: GITEX_2026_HREF,
