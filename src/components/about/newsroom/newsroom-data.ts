@@ -94,11 +94,26 @@ export const CATEGORY_COLOR: Record<NewsCategory, string> = {
 
 /** Events listing page (the Events tab's "View all events" link). */
 export const EVENTS_BASE = '/about/newsroom/events'
-/** The one event with its own page so far; the other event cards are placeholders. */
+/** The GITEX GLOBAL 2026 preview article; the other event cards are placeholders unless they have an href. */
 export const GITEX_2026_HREF = `${EVENTS_BASE}/locator-at-gitex-global-2026`
+/** The post-show GITEX GLOBAL 2026 article (industry insights). */
+export const GITEX_2026_INSIGHTS_HREF = `${EVENTS_BASE}/locator-gitex-global-2026-industry-insights`
 
 export const NEWS_ITEMS: NewsItem[] = [
-  // First so it also leads the Events tab; `featured` puts it in the big slot on "All".
+  // Newest event article, so it leads the Events tab and the events page.
+  {
+    id: 'gitex-2026-industry-insights',
+    category: 'events',
+    tag: 'Event',
+    title: 'LOCATOR at GITEX GLOBAL 2026: Connecting Industry Needs with Intelligent Solutions',
+    excerpt:
+      'Explore LOCATOR’s transformation towards AI-powered IoT, intelligent telematics and industry-specific solutions at GITEX GLOBAL 2026 in Dubai.',
+    image: '/newsroom/events/locator-gitex-global-2026-industry-insights/locator-gitex-global-2026-exhibition-stand.webp',
+    alt: 'LOCATOR exhibition stand at GITEX GLOBAL 2026',
+    date: 'Dec 16, 2026',
+    href: GITEX_2026_INSIGHTS_HREF,
+  },
+  // `featured` keeps the GITEX preview in the big slot on "All".
   {
     id: 'gitex-2026',
     category: 'events',
