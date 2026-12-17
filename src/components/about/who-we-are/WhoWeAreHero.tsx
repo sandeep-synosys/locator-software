@@ -190,7 +190,7 @@ export default function WhoWeAreHero() {
         <div className="wwa-photo" aria-hidden="true">
           <Image
             src="/about/who-we-are/hero-about.png"
-            alt=""
+            alt="The Arabian Peninsula and the UAE seen from space at night"
             fill
             priority
             sizes="100vw"
@@ -199,7 +199,7 @@ export default function WhoWeAreHero() {
           <div className="wwa-photo-mobile">
             <Image
               src="/about/who-we-are/our-vision-mobile.webp"
-              alt=""
+              alt="The Arabian Peninsula and the UAE seen from space at night"
               fill
               priority
               sizes="100vw"

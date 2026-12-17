@@ -13,26 +13,31 @@ const INDUSTRIES = [
     title: 'Transportation & Logistics',
     desc: 'Prevent cargo loss with AI theft detection and HD video proof, speeding claims, reducing fraud disputes, and improving fleet safety across deliveries and loading hubs.',
     image: '/services/industries-we-serve/transportation-and-logistics.webp',
+    alt: 'AI dashcam view of workers loading boxes into a cargo truck',
   },
   {
     title: 'Warehouse',
     desc: 'Enable 24/7 AI video monitoring for forklifts and machines, preventing equipment damage, boosting operator accountability, and strengthening warehouse incident reporting.',
     image: '/services/industries-we-serve/warehouse.webp',
+    alt: 'AI forklift camera view of a warehouse aisle with workers and a pallet load',
   },
   {
     title: 'School Districts',
     desc: 'Protect students and drivers with AI behavior monitoring and stop-arm violation evidence, improving road safety, driver training, and regulatory enforcement.',
     image: '/services/industries-we-serve/school-districtse.webp',
+    alt: 'AI bus camera view of a school bus driver and students on board',
   },
   {
     title: 'Waste Management',
     desc: 'Resolve complaints faster using real-time HD video and portal retrieval, improving driver coaching, service quality, and customer issue resolution.',
     image: '/services/industries-we-serve/waste-management.webp',
+    alt: 'AI camera view of a waste collection truck lifting a bin',
   },
   {
     title: 'Field Services & Recovery',
     desc: 'Provide premium safety assurance with AI-protected video telematics for high-value vehicle transport, validating service completion and adding customer trust through recorded proof.',
     image: '/services/industries-we-serve/field-services-and-recovery-vehicles.webp',
+    alt: 'AI camera view of a car secured on a recovery truck',
   },
 ]
 
@@ -183,7 +188,7 @@ export default function VideoTelematicsIndustries() {
                 <div className="vti-media">
                   <Image
                     src={ind.image}
-                    alt=""
+                    alt={ind.alt}
                     fill
                     sizes="(max-width: 860px) 100vw, 60vw"
                     style={{ objectFit: 'contain' }}

@@ -609,7 +609,7 @@ export default function ServiceIndustries() {
                       {!loaded[ind.image] && <div className="ind-skeleton" aria-hidden="true" />}
                       <Image
                         src={ind.image}
-                        alt={`${ind.title.replace('\n', ' ')} fleet`}
+                        alt={ind.alt}
                         width={ind.imageW}
                         height={ind.imageH}
                         sizes={IMG_SIZES}
@@ -637,7 +637,7 @@ export default function ServiceIndustries() {
                       {!loaded[ind.image] && <div className="ind-skeleton" aria-hidden="true" />}
                       <Image
                         src={ind.image}
-                        alt={`${ind.title.replace('\n', ' ')} fleet`}
+                        alt={ind.alt}
                         fill
                         sizes={IMG_SIZES}
                         onLoad={() => ind.image && markLoaded(ind.image)}

@@ -210,7 +210,7 @@ export default function HeroNotificationPhone() {
 
       <Image
         src="/software/hero-phone/mobile-dashboard.webp"
-        alt=""
+        alt="LOCATOR app dashboard with vehicle status counts and shortcuts to live view, trips, summary and reports"
         fill
         sizes="(max-width: 520px) 72vw, (max-width: 820px) 42vw, 24vw"
         priority

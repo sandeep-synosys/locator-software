@@ -115,10 +115,11 @@ export const NEWS_ITEMS: NewsItem[] = [
     title: 'LOCATOR at GITEX GLOBAL 2026',
     excerpt:
       'LOCATOR heads to GITEX GLOBAL 2026 in Dubai (7–11 Dec) to discuss industry-specific fleet management for construction, rental, FM and trading. Stand H15-5.',
-    image: '/newsroom/gitex-global-cover.webp',
+    image: '/newsroom/locator-gitex-global-2026.webp',
+    alt: 'Crowds of visitors in the GITEX GLOBAL exhibition halls in Dubai',
     fit: 'contain',
     imageAspect: '1536 / 1024',
-    mobileImage: '/newsroom/gitex-global-cover-mobile.webp',
+    mobileImage: '/newsroom/locator-gitex-global-2026.webp',
     mobileImageAspect: '1080 / 1800',
     date: 'Nov 26, 2026',
     href: GITEX_2026_HREF,
@@ -134,6 +135,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'Highlights from our first-ever Synosys & Beyond – VisionX 2035 Summit. A milestone event shaping the next decade of innovation, growth and global impact.',
     image: '/newsroom/visionx-2035-summit.jpg',
+    alt: 'Synosys and LOCATOR team members together at the VisionX 2035 Summit',
     fit: 'contain',
     imageAspect: '2048 / 1288',
     date: 'May 30, 2026',
@@ -147,6 +149,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'BLE beacon triangulation cuts indoor position error to under two metres across warehouses and yards.',
     image: '/newsroom/indoor-asset-tracking.jpeg',
+    alt: 'Asset tag fixed to a storage bin in a warehouse for indoor asset tracking',
     fit: 'contain',
     imageAspect: '1536 / 1024',
     date: 'May 30, 2026',
@@ -160,6 +163,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'A 480-vehicle logistics fleet on route optimisation and fuel analytics — here is what changed in nine months.',
     image: '/services/transport-logistics-2.webp',
+    alt: 'Container trucks at a UAE port, tracked with LOCATOR fleet telematics',
     date: 'May 15, 2026',
     href: '#',
   },
@@ -171,6 +175,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'Engine-hour thresholds, predicted service windows, and a rebuilt fuel-theft detection engine ship to all plans.',
     image: '/newsroom/graphical-report.png',
+    alt: 'LOCATOR summary report comparing distance travelled, moving time and idling time per vehicle',
     date: 'May 22, 2026',
     href: '#',
   },
@@ -182,6 +187,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'Multi-stop sequencing now accounts for live traffic, delivery windows, and vehicle load in one pass.',
     image: '/software/hero-phone/mobile-map-view.webp',
+    alt: 'LOCATOR mobile app map view replaying a vehicle route between Dubai and Sharjah',
     date: 'April 30, 2026',
     href: '#',
   },
@@ -193,6 +199,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'Continuous sensor logging now triggers instant excursion alerts and generates one-click compliance exports for refrigerated fleets.',
     image: '/tracking-devices/temperature-humidity-sensor.png',
+    alt: 'Blue PUCK RHT Bluetooth temperature and humidity sensor',
     date: 'April 12, 2026',
     href: '#',
   },
@@ -204,6 +211,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'Drivers now see their safety score, trip history, and coaching tips in a faster, rebuilt mobile app — with in-app notifications for harsh events.',
     image: '/software/hero-phone/mobile-summary.webp',
+    alt: 'LOCATOR mobile app vehicle summary with moving, idling and parking time',
     date: 'March 28, 2026',
     href: '#',
   },
@@ -215,6 +223,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'Local support, Arabic-first onboarding, and in-country installation teams now operate from Riyadh.',
     image: '/newsroom/public-government-fleet.webp',
+    alt: 'Taxi driving along a palm-lined city road',
     date: 'May 12, 2026',
     href: '#',
   },
@@ -226,6 +235,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'An independent audit confirms our information-security controls across the platform and data centres.',
     image: '/regulatory/asateel-certified/locator-asateel.webp',
+    alt: 'LOCATOR fleet dashboard and reports open on a laptop',
     date: 'April 18, 2026',
     href: '#',
   },
@@ -237,6 +247,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'A new milestone across the GCC as our platform now monitors more than ten thousand active vehicles every single day.',
     image: '/services/transport-logistics-2.webp',
+    alt: 'Container trucks at a UAE port, tracked with LOCATOR fleet telematics',
     date: 'April 05, 2026',
     href: '#',
   },
@@ -248,6 +259,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'A new strategic partnership brings AI-powered fleet intelligence to one of the region’s largest logistics operators.',
     image: '/services/facility-management.webp',
+    alt: 'Service vans parked outside a modern building, tracked with LOCATOR',
     date: 'March 22, 2026',
     href: '#',
   },
@@ -259,6 +271,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'The new funding round accelerates our expansion into Saudi Arabia, Qatar, and Oman, and doubles our R&D team.',
     image: '/newsroom/graphical-report.png',
+    alt: 'LOCATOR summary report comparing distance travelled, moving time and idling time per vehicle',
     date: 'March 08, 2026',
     href: '#',
   },
@@ -270,6 +283,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'Fifty new GPS field technicians join across the UAE and KSA, cutting average installation lead times in half.',
     image: '/newsroom/public-government-fleet.webp',
+    alt: 'Taxi driving along a palm-lined city road',
     date: 'February 20, 2026',
     href: '#',
   },
@@ -281,6 +295,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'Our VP of Product joins the panel on AI safety scoring and what regulators will expect by 2027.',
     image: '/newsroom/gps-tracker-vehicle.webp',
+    alt: 'Illustration of a fleet manager and an analyst reviewing LOCATOR route and report data',
     date: 'June 10, 2026',
     href: '#',
   },
@@ -292,6 +307,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'A 45-minute walkthrough of predictive maintenance, driver scoring, and the new analytics workspace.',
     image: '/newsroom/live-map.webp',
+    alt: 'LOCATOR live map of Dubai showing a vehicle’s status, ignition and location',
     date: 'June 25, 2026',
     href: '#',
   },
@@ -303,6 +319,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'RFID student attendance plus live parent notifications across a 210-bus school transport operation.',
     image: '/services/school-and-educational-fleet-monitoring.webp',
+    alt: 'Students boarding a yellow school bus, monitored with LOCATOR fleet telematics',
     date: 'April 26, 2026',
     href: '#',
   },
@@ -314,6 +331,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'Continuous temperature logging turned a weekly audit scramble into a one-click export.',
     image: '/tracking-devices/temperature.webp',
+    alt: 'Wired temperature sensor in a white enclosure for cold-chain monitoring',
     date: 'April 09, 2026',
     href: '#',
   },
@@ -325,6 +343,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'Machine-hour tracking across 14 active sites turned idle assets into billable hours and cut unauthorised use to near zero.',
     image: '/services/construction-site-fleet.webp',
+    alt: 'Construction site trucks, forklift and heavy equipment tracked with LOCATOR fleet telematics',
     date: 'March 30, 2026',
     href: '#',
   },
@@ -336,6 +355,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'A tanker operator traced drain events off the fuel curve and recovered its telematics investment in under four months.',
     image: '/newsroom/petroleum-energy-fleet.webp',
+    alt: 'Fuel tanker trucks driving past an oil refinery',
     date: 'March 14, 2026',
     href: '#',
   },
@@ -347,6 +367,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     excerpt:
       'Live location and geofence alerts helped a 900-car leasing fleet recover overdue vehicles in hours instead of days.',
     image: '/services/rental.webp',
+    alt: 'Rental car keys handed to a customer, with the rental fleet tracked by LOCATOR',
     date: 'February 26, 2026',
     href: '#',
   },
@@ -361,6 +382,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     title: 'Behind Every Smile, Someone Is Making It Happen.',
     excerpt: 'Behind every journey, someone is making sure everything stays on track.  \nWatch till the end to discover what’s really behind it. 👀  \nLocator — Live GPS Tracking & Fleet Management for Businesses.  \n#LocatorUAE #FleetManagement #GPSTracking #fleettracking  #SmartMobility #DubaiBusiness #uaebusinesss',
     image: 'https://i.ytimg.com/vi/Zu1V_jFl9Xc/hqdefault.jpg',
+    alt: 'Video thumbnail: Behind Every Smile, Someone Is Making It Happen',
     date: 'October 08, 2026',
     duration: '1:29',
     views: '9 views',
@@ -375,6 +397,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     title: 'My LOCATOR Plus App - V 2.0 Release',
     excerpt: 'Introducing our all new LOCATOR App to have a better control on your field Staffs & Vehicles on the road to manage them effectively better than before. Update LOCATOR app for FREE from App store or Google Play-store now.\n\nRemember to share LOCATOR to your friends and business partners, and help them to manage their business better than before.\n\nWe are doing everything possible to help in this uncertain time. \n\nWe will get though this uncertain time,  Together.\n\nVisit "www.locator.ae" for more details.',
     image: 'https://i.ytimg.com/vi/ADak-earjZU/hqdefault.jpg',
+    alt: 'Video thumbnail: My LOCATOR Plus App V2.0 release',
     date: 'May 27, 2022',
     duration: '1:37',
     views: '71K views',
@@ -389,6 +412,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     title: 'My LOCATOR Plus App - V2.0 Release',
     excerpt: 'Introducing our all new LOCATOR App to have a better control on your field Staffs & Vehicles on the road to manage them effectively better than before. Update LOCATOR app for FREE from App store or Google Play-store now.\n\nRemember to share LOCATOR to your friends and business partners, and help them to manage their business better than before.\n\nWe are doing everything possible to help in this uncertain time. \n\nWe will get though this uncertain time,  Together.\n\nVisit "www.locator.ae" for more details.',
     image: 'https://i.ytimg.com/vi/ThOGjyM23mU/hqdefault.jpg',
+    alt: 'Video thumbnail: My LOCATOR Plus App V2.0 release',
     date: 'July 10, 2020',
     duration: '1:47',
     views: '3.1K views',
@@ -403,6 +427,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     title: 'LOCATOR - Effective Vehicle Tracking System.',
     excerpt: 'All your Vehicles, Assets & Field staffs on ONE Software and And change the way you manage it !!.',
     image: 'https://i.ytimg.com/vi/hwqB52vVUig/hqdefault.jpg',
+    alt: 'Video thumbnail: LOCATOR, an effective vehicle tracking system',
     date: 'May 30, 2020',
     duration: '1:55',
     views: '74K views',
@@ -431,6 +456,8 @@ export type SocialPost = {
   time: string
   text: string
   image: string
+  /** Alt text for the post image. */
+  alt?: string
   type: 'video' | 'image' | 'carousel'
   /** Engagement counts rendered in the reaction bar. */
   likes: number
@@ -453,6 +480,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '2h',
     text: 'Every smart route adds to your savings. 💰\nTrack smarter. Route better. Save more..\n\n#Locator #FleetManagement #GPS #FuelSavings #SmartMobility #UAE',
     image: '/newsroom/social/instagram/instapost-6.webp',
+    alt: 'LOCATOR post: every smart route adds to your savings, with a businessman beside a fuel pump',
     likes: 1240,
     comments: 62,
     reposts: 18,
@@ -467,6 +495,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '6h',
     text: 'Shipped today: geofence dwell alerts now fire on exit as well as entry, so you catch the trailer that left early — not just the one that arrived late.',
     image: '/newsroom/social/instagram/instapost-3.webp',
+    alt: 'LOCATOR Route Optimizer post: faster trips, less fuel, more control',
     likes: 1470,
     comments: 88,
     reposts: 204,
@@ -481,6 +510,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '2d',
     text: '📍 GPS showing the wrong location? \n\nYour device may not be broken. Temporary signal interference may affect updates. Our team is monitoring the situation. We wish everyone safety during this time.',
     image: '/newsroom/social/linkedin/linkedin-post-3.webp',
+    alt: 'LOCATOR notice: GPS showing the wrong location? Your device may not be broken',
     likes: 1310,
     comments: 96,
     reposts: 133,
@@ -495,6 +525,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '2W',
     text: 'The One Wish ✨️ \n\n#Locator #UAE #DubaiBusiness #IoT #InternetOfThings #Teltonika #FleetManagement #GPSTracking #Telematics #SmartMobility #FuelEfficiency',
     image: '/newsroom/social/linkedin/linkedin-post-6.webp',
+    alt: 'Smoke rising from a brass genie lamp on a rug',
     likes: 11,
     comments: 0,
     reposts: 2,
@@ -509,6 +540,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '61w',
     text: '🚗 Route Playback vs Optimized Route — \n \n What’s the difference? With Locator, you get both! \nRoute Playback: Replay every move your vehicle made. \nOptimized Route: Plan the smartest, most fuel-efficient path before the trip. \n\n📍From real-time tracking to cost-saving insights — we help you manage your fleet smarter. \n✨ Start optimizing your operations today with Locator. \n🔗 Visit locator.ae or call us at +971 4 354 77 66 \n📲 Available on iOS & Android \n\n #FleetTracking #RouteOptimization #GPSMonitoring #LocatorUAE #FleetManagement #SmartLogistics #VehicleTracking',
     image: '/newsroom/social/instagram/instapost-1.webp',
+    alt: 'LOCATOR post comparing route playback and an optimised route on two phone screens',
     likes: 986,
     comments: 44,
     reposts: 12,
@@ -523,6 +555,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '3h',
     text: '🚛 Take complete control of your fleet operations with Locator. 📍\n\n#FleetManagementUAE #FleetManagementDubai #GPSTrackingUAE #VehicleTrackingUAE #FleetSolutionsUAE #FleetManagementGCC #GPSDubai #LogisticsUAE #TransportManagement #Locator',
     image: '/newsroom/social/linkedin/linkedin-post-11.webp',
+    alt: 'LOCATOR post: your entire fleet managed in one place, with service reminders and fleet expenses',
     likes: 4,
     comments: 0,
     reposts: 1,
@@ -537,6 +570,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '4d',
     text: 'Behind every smile 😊 , someone is making it happen. \n#LocatorUAE #FleetManagement #SmartMobility #DubaiBusiness #UAEBusiness',
     image: '/newsroom/social/linkedin/linkedin-post-5.webp',
+    alt: 'Two children looking at a phone together in a kitchen',
     likes: 356,
     comments: 19,
     reposts: 47,
@@ -551,6 +585,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '3d',
     text: 'Fuel theft is rarely one big siphon. It is 4 litres a night, 200 nights a year, across 40 vehicles. That is what sensor analytics is actually for.',
     image: '/services/petroliume.webp',
+    alt: 'Fuel tanker trucks near a refinery, tracked with LOCATOR fleet telematics',
     likes: 2240,
     comments: 137,
     reposts: 318,
@@ -565,6 +600,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '2W',
     text: 'Wishing everyone a proud and memorable UAE Flag Day ✨',
     image: '/newsroom/social/linkedin/linkedin-post-10.webp',
+    alt: 'LOCATOR UAE Flag Day post with an Emirati man raising the UAE flag',
     likes: 2,
     comments: 0,
     reposts: 0,
@@ -579,6 +615,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '2W',
     text: 'Some partnerships are built over time  through real work, trust, and showing up when it matters. For Synosys and Locator UAE, our relationship with Teltonika has grown over 12+ years into something we genuinely value. Being recognized as a Strategic Alliance Partner in the UAE at Teltonika Telematics Summit Vilnius 2026 is a meaningful moment for us. More than the recognition itself, it reflects the trust, collaboration, and shared commitment that have shaped this journey. A special congratulations 👏 to SHAMS O\'BIL on this achievement, and our sincere thanks to Edvinas Navickas, Mohamed Dagher, and Adil Umar for their continued support and for being part of this journey with us. We’re grateful for everything we’ve built together so far  and proud to see Synosys, Locator UAE, and Teltonika continue to grow together. What began 12+ years ago has grown into something that means even more to us today, built on trust that has only strengthened with time. And as far as we’ve come together, it still feels like there’s so much more ahead.',
     image: '/newsroom/social/linkedin/linkedin-post-8.webp',
+    alt: 'Synosys and LOCATOR team members holding a certificate in front of the Teltonika logo',
     likes: 115,
     comments: 6,
     reposts: 4,
@@ -593,6 +630,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '61w',
     text: '🚛 Driver Behavior Monitoring — Made Smarter Reduce risks, lower fuel costs, and improve fleet safety with real-time behavior insights.\n\n📍 Track speed, harsh braking, cornering & more \n🔄 Replay trips and optimize routes \n🛠️ Prevent costly repairs through proactive monitoring \n\n👉 Take control of your fleet today. \n🔗 www.locator.ae \n\n #FleetManagement #DriverMonitoring #GPSUAE #SmartFleet #LocatorUAE #DubaiTransport #VehicleTracking #telematics',
     image: '/newsroom/social/instagram/instapost-2.webp',
+    alt: 'LOCATOR post on driver behaviour monitoring, with a phone app and a tracked car',
     likes: 1105,
     comments: 51,
     reposts: 22,
@@ -607,6 +645,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '1W',
     text: '🚗 Reduce unnecessary idling and improve fleet efficiency with LOCATOR.\n\n#Locator #FleetManagement #IdleAlerts #FuelEfficiency #gps #dubai🇦🇪',
     image: '/newsroom/social/linkedin/linkedin-post-9.webp',
+    alt: 'LOCATOR post: is excessive idling wasting your fuel? An idle alert for a van',
     likes: 4,
     comments: 0,
     reposts: 0,
@@ -621,6 +660,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '5h',
     text: '🤝It’s our privilege to be a Platinum Partner of Teltonika, a world-leading hashtag#IoT and hashtag#telematics hardware manufacturer.\nTogether we grow, delivering smarter and more connected fleet solutions across the UAE.\n\n #Locator #Teltonika #IoT #Telematics #TogetherWeGrow #FleetTracking #UAE #locatoruae #synosys',
     image: '/newsroom/social/linkedin/linkedin-post-1.webp',
+    alt: 'Teltonika Platinum Partner award for Synosys Technologies LLC',
     likes: 428,
     comments: 37,
     reposts: 51,
@@ -635,6 +675,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '60w',
     text: '📍 Smarter Routes. Bigger Savings. \n\n Tired of wasted time and fuel? \nLocator\'s Route Optimizer helps you plan the fastest, most efficient paths — using real-time GPS data. 🚛💡 \n\n ✅ Faster deliveries \n✅ Lower fuel costs \n✅ Real-time control over your fleet \n\nLet your fleet work smarter, not harder.\n📲 Learn more: www.locator.ae \n\n #FleetTracking #RouteOptimization #LocatorUAE #SmartLogistics #GPSsolutions #FleetEfficiency #DubaiBusiness',
     image: '/newsroom/social/instagram/instapost-3.webp',
+    alt: 'LOCATOR Route Optimizer post: faster trips, less fuel, more control',
     likes: 1240,
     comments: 62,
     reposts: 18,
@@ -649,6 +690,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '2W',
     text: 'Every detail documented, from scratches to dents. Keep every vehicle inspection organized with Locator’s Inspection Module.',
     image: '/newsroom/social/linkedin/linkedin-post-7.webp',
+    alt: 'LOCATOR Inspection Module post with a technician inspecting a car on a tablet',
     likes: 4,
     comments: 0,
     reposts: 1,
@@ -663,6 +705,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '1d',
     text: 'New walkthrough: setting up geofence alerts that your drivers will not ignore. Zone types, dwell thresholds, and escalation rules — all in one sitting.',
     image: '/newsroom/live-map.webp',
+    alt: 'LOCATOR live map of Dubai showing a vehicle’s status, ignition and location',
     likes: 892,
     comments: 41,
     reposts: 24,
@@ -677,6 +720,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '3d',
     text: 'Every smart route adds to your savings. 💰 \nTrack smarter. Route better. Save more. \n\n #Locator #FleetManagement #GPS #FuelSavings #SmartMobility #UAE',
     image: '/newsroom/social/linkedin/linkedin-post-4.webp',
+    alt: 'LOCATOR post: every smart route adds to your savings, with a businessman beside a fuel pump',
     likes: 428,
     comments: 37,
     reposts: 51,
@@ -691,6 +735,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '2d',
     text: 'Great conversations at the Fleet & Mobility Summit in Dubai. Thanks to everyone who stopped by the booth — and to the ops teams who told us exactly what is still broken. That list is now our roadmap.',
     image: '/services/video-banner.webp',
+    alt: 'Dashcam views of a truck driver, the road ahead and a reversing camera',
     likes: 604,
     comments: 28,
     reposts: 33,
@@ -705,6 +750,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '47w',
     text: '🤝It’s our privilege to be a Platinum Partner of @teltonika_official , a world-leading #IoT and #telematics hardware manufacturer.\nTogether we grow, delivering smarter and more connected fleet solutions across the UAE. \n\n#Locator #Teltonika #IoT #Telematics #TogetherWeGrow #FleetTracking #UAE #locatoruae #synosys',
     image: '/newsroom/social/instagram/instapost-4.webp',
+    alt: 'Teltonika Platinum Partner award for Synosys Technologies LLC',
     likes: 1240,
     comments: 62,
     reposts: 18,
@@ -719,6 +765,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '3d',
     text: 'v4.6 is out.\n\n· Predictive maintenance\n· Rebuilt fuel-theft detection\n· Route playback that actually keeps up with a 400-vehicle fleet\n\nShipping to all plans this week.',
     image: '/newsroom/route-playback.webp',
+    alt: 'LOCATOR route playback replaying a vehicle’s trip on a map of Dubai',
     likes: 2130,
     comments: 94,
     reposts: 312,
@@ -733,6 +780,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '4d',
     text: 'Teltonika Middle East Summit 2025! 🚀\nThe event brought together telematics and IoT leaders to discuss the future of connected mobility. Locator’s long-term partnership with Teltonika Telematics continues to drive innovation in GPS tracking and fleet management across the UAE. \nOur CEO Shams OP represented Locator UAE at the summit, engaging with industry experts on advancing smarter, more reliable fleet solutions. 🌍✨ \n\n#TeltonikaSummit2025 #Telematics #GPS #Innovation #Locator #UAE #FleetManagement',
     image: '/newsroom/social/linkedin/linkedin-post-2-1.webp',
+    alt: 'Two LOCATOR team members at the Teltonika Middle East Summit 2025',
     likes: 356,
     comments: 19,
     reposts: 47,
@@ -747,6 +795,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     time: '61W',
     text: '📍 GPS showing the wrong location? Your device may not be broken. Temporary signal interference may affect updates. Our team is monitoring the situation. We wish everyone safety during this time.',
     image: '/newsroom/social/instagram/instapost-5.webp',
+    alt: 'LOCATOR notice: GPS showing the wrong location? Your device may not be broken',
     likes: 1240,
     comments: 62,
     reposts: 18,
@@ -761,6 +810,8 @@ export type MediaMention = {
   title: string
   date: string
   image: string
+  /** Alt text for the article image. */
+  alt?: string
   href: string
 }
 
@@ -771,6 +822,7 @@ export const MEDIA_MENTIONS: MediaMention[] = [
     title: 'Locator Raises the Bar for Fleet Intelligence in the UAE',
     date: 'May 24, 2026',
     image: '/newsroom/live-map.webp',
+    alt: 'LOCATOR live map of Dubai showing a vehicle’s status, ignition and location',
     href: '#',
   },
   {
@@ -779,6 +831,7 @@ export const MEDIA_MENTIONS: MediaMention[] = [
     title: 'AI-Powered Telematics Is Driving Smarter Fleets Across the Gulf',
     date: 'May 11, 2026',
     image: '/newsroom/graphical-report.png',
+    alt: 'LOCATOR summary report comparing distance travelled, moving time and idling time per vehicle',
     href: '#',
   },
   {
@@ -787,6 +840,7 @@ export const MEDIA_MENTIONS: MediaMention[] = [
     title: 'Locator’s Growth Story and Road Ahead',
     date: 'April 20, 2026',
     image: '/services/transport-logistics-2.webp',
+    alt: 'Container trucks at a UAE port, tracked with LOCATOR fleet telematics',
     href: '#',
   },
   {
@@ -795,6 +849,7 @@ export const MEDIA_MENTIONS: MediaMention[] = [
     title: 'Regional Logistics Operators Turn to Predictive Maintenance',
     date: 'April 03, 2026',
     image: '/services/facility-management.webp',
+    alt: 'Service vans parked outside a modern building, tracked with LOCATOR',
     href: '#',
   },
 ]

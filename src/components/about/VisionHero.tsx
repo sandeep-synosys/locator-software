@@ -155,7 +155,7 @@ export default function VisionHero() {
         <div className="vsh-photo" aria-hidden="true">
           <Image
             src="/about/vision/vision-second-hero.webp"
-            alt=""
+            alt="Close-up of an eye with a glowing 1M in its iris"
             fill
             priority
             sizes="100vw"

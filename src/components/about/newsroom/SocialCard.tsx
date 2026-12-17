@@ -697,7 +697,7 @@ export default function SocialCard({
       >
         <img
           src={post.image}
-          alt=""
+          alt={post.alt ?? ''}
           className="nsc-image"
           onLoad={(event) => {
             const img = event.currentTarget

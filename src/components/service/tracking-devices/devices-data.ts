@@ -9,6 +9,8 @@ export type Device = {
   body: string
   group: 'trackers' | 'accessories'
   image?: string
+  /** Alt text for the product photo. */
+  imageAlt?: string
   imageW?: number
   imageH?: number
   specs?: DeviceSpec[]
@@ -40,6 +42,7 @@ export const DEVICES: Device[] = [
     body: 'FMB120 is a small and professional tracker with internal high gain GSM and GNSS antennas, which is able to collect device coordinates and other useful data and transfer them via GSM network to server. This device is perfectly suitable for applications where location acquirement of remote objects is needed: fleet management, car rental companies, taxi companies, public transport, logistics companies, personal cars and so on. FMB120 can perform tasks on remote objects, such as monitoring engine status, controlling truck’s door etc.',
     group: 'trackers',
     image: '/tracking-devices/fmb120.webp',
+    imageAlt: 'Teltonika FMB120 GPS tracker',
     imageW: 600,
     imageH: 600,
     specs: [
@@ -61,6 +64,7 @@ export const DEVICES: Device[] = [
     body: 'Teltonika FMB920 is a compact and smart tracker with Bluetooth connectivity, internal High Gain GNSS and GSM antennas and integrated backup battery. FMB920 is designed for light vehicles tracking in applications like insurance telematics, rental cars, recovery of stolen cars, public safety services, delivery transport, taxi and much more. Inputs/outputs extend device usage scenarios. Digital input can be used for ignition, door or alarm button status monitoring. Vehicle remote immobilizing may be achieved using FMB920 digital output.',
     group: 'trackers',
     image: '/tracking-devices/fmb920.webp',
+    imageAlt: 'Teltonika FMB920 GPS tracker with its wiring harness',
     imageW: 600,
     imageH: 600,
     specs: [
@@ -83,6 +87,7 @@ export const DEVICES: Device[] = [
     body: 'Teltonika FMB202 is a SPECIAL waterproof (IP67) tracker with Bluetooth connectivity, internal high gain GNSS and GSM antennas and integrated high capacity backup battery. Device is designed to work longer without power supply. FMB202 with NiMH battery can work up to 2 days in power saving mode. FMB202 is perfectly suitable for agriculture, delivery, refrigerated transport, trailers tracking, security & emergency services and even more. 6–30V power supply makes FMB202 suitable for motorbikes and water transport.',
     group: 'trackers',
     image: '/tracking-devices/fmb202.webp',
+    imageAlt: 'Teltonika FMB202 waterproof GPS tracker',
     imageW: 600,
     imageH: 600,
     specs: [
@@ -105,6 +110,7 @@ export const DEVICES: Device[] = [
     body: 'One of the implemented features for fleet management devices is 1-Wire data protocol, which enables connection of iButton. The iButton device is perfect for any application where AVL data needs to travel along with a person or object identification.',
     group: 'accessories',
     image: '/tracking-devices/ibutton.webp',
+    imageAlt: 'iButton reader with a driver ID key fob',
     imageW: 600,
     imageH: 600,
     specs: [
@@ -123,6 +129,7 @@ export const DEVICES: Device[] = [
     body: 'RFID reader and PVC Cards for fleet management devices. Driver authorization gives the ability to use a vehicle only for specific RFID card owners and identify which driver is on the road.',
     group: 'accessories',
     image: '/tracking-devices/rfid-reader.jpg',
+    imageAlt: 'RFID card reader with its connection cable',
     imageW: 522,
     imageH: 522,
     specs: [
@@ -141,6 +148,7 @@ export const DEVICES: Device[] = [
     body: 'Coming shortly.',
     group: 'accessories',
     image: '/tracking-devices/fuel-sensor.jpg',
+    imageAlt: 'Capacitive fuel level sensor probe',
     imageW: 600,
     imageH: 600,
     comingSoon: true,
@@ -152,6 +160,7 @@ export const DEVICES: Device[] = [
     body: 'One of the implemented features for fleet management devices is 1-Wire data protocol, which enables connection of temperature sensors. It is a perfect accessory for temperature monitoring.',
     group: 'accessories',
     image: '/tracking-devices/temperature.webp',
+    imageAlt: 'Wired temperature sensor in a white enclosure',
     imageW: 600,
     imageH: 600,
     specs: [
@@ -170,6 +179,7 @@ export const DEVICES: Device[] = [
     body: 'Access to CAN Bus data enables fleet operators to report on a wide range of information. You can effectively identify areas of improvement within their vehicle operation to drive down overheads and minimize environmental impact.',
     group: 'accessories',
     image: '/tracking-devices/lvcan.png',
+    imageAlt: 'Teltonika LV-CAN200 CAN bus adapter',
     imageW: 600,
     imageH: 600,
     specs: [
@@ -190,6 +200,7 @@ export const DEVICES: Device[] = [
     body: 'Extend device limits with the new Bluetooth 4.0 LE temperature and humidity sensor. Easy to set up, easy to use — Bluetooth wireless communication technology to monitor the temperature and humidity of your cargo.',
     group: 'accessories',
     image: '/tracking-devices/temperature-humidity-sensor.png',
+    imageAlt: 'Blue PUCK RHT Bluetooth temperature and humidity sensor',
     imageW: 600,
     imageH: 600,
     specs: [

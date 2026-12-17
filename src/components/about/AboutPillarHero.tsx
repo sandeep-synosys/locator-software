@@ -267,7 +267,7 @@ export default function AboutPillarHero({
           <div className="cv-photo" aria-hidden="true">
             <Image
               src="/about/core-values/core-values.webp"
-              alt=""
+              alt="A hand completing a pyramid of glowing blocks, each marked with a core value icon"
               fill
               priority
               sizes="100vw"

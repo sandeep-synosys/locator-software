@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
-/* Client logos from /public/client logos folder */
+/* Client logos from /public/clients. The names double as each logo's alt text. */
 const CLIENT_LOGO_NUMBERS = [
   1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
   23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41,
@@ -33,10 +33,31 @@ const LOGO_DIMS = {
   57: [1422, 1480], 58: [1422, 1480], 59: [1423, 1481], 60: [3127, 1480],
 };
 
+const CLIENT_NAMES = {
+  "01": "China State Construction", "02": "SEHA", "03": "Response Plus Holding",
+  "04": "NMDC Group", "06": "dubizzle", "07": "RTS", "08": "Lamborghini Ultimate Motors",
+  "09": "Sharjah Safari", 10: "Al Ghazal Transport", 11: "Abu Dhabi Executive Office",
+  12: "The Private Office of H.H. the Ruler of Dubai",
+  13: "Shurooq, Sharjah Investment and Development Authority",
+  14: "Sharjah Noble Quran & Sunnah Est.", 15: "Saif Belhasa Holding", 16: "Lootah BCGas",
+  17: "Imdaad", 18: "GMG", 19: "Firex", 20: "Jawhara Jewellers", 21: "Hitachi", 22: "ASU",
+  23: "Day to Day", 24: "Impex", 25: "DB Schenker", 26: "Aditya Birla Group", 27: "Jetex",
+  28: "Ferrari World Abu Dhabi", 29: "Al Furat", 30: "Tawasul",
+  31: "Al Ghandi Electrical & Automation", 32: "eZhire", 33: "UAE Accountability Authority",
+  34: "Beit Al Khair Society", 35: "Ras Al Khaimah Cement Company",
+  36: "Ras Al Khaimah Statistics Center", 37: "Sun & Sand Sports", 38: "Samsung",
+  39: "Sobha Constructions", 40: "Al Abbar Group", 41: "Chalhoub Group",
+  42: "Jindal Steel & Power", 44: "Hypermedia", 45: "Farm Fresh",
+  46: "The Ritz-Carlton Ras Al Khaimah, Al Wadi Desert", 47: "Mumzworld",
+  48: "Uniglobe Holding", 49: "SMSA Express", 50: "Emitac Healthcare Solutions (EHS)",
+  51: "Weber Saint-Gobain", 52: "Safari Mall", 53: "African + Eastern", 55: "Gulf Drug",
+  57: "Tiger Group", 58: "The Elite Cars", 59: "SGB", 60: "Tabreed",
+};
+
 const ALL_LOGOS = CLIENT_LOGO_NUMBERS.map((n) => {
   const padded = String(n).padStart(2, "0");
   const [width, height] = LOGO_DIMS[padded];
-  return { name: `Client ${padded}`, src: `/clients/client-${padded}.png`, width, height };
+  return { name: `${CLIENT_NAMES[padded]} logo`, src: `/clients/client-${padded}.png`, width, height };
 });
 
 /* Split into three rows of roughly equal length */
@@ -173,7 +194,7 @@ export default function LogoMarquee({ speed1 = 92, speed2 = 102, speed3 = 112 })
         <div className="lm__row">
           <div className="lm__track lm__track--left" style={{ "--dur": `${speed1}s` }}>
             {[...ROW_1, ...ROW_1].map((logo, i) => (
-              <LogoItem key={`r1-${i}`} logo={logo} />
+              <LogoItem key={`r1-${i}`} logo={logo} duplicate={i >= ROW_1.length} />
             ))}
           </div>
         </div>
@@ -182,7 +203,7 @@ export default function LogoMarquee({ speed1 = 92, speed2 = 102, speed3 = 112 })
         <div className="lm__row">
           <div className="lm__track lm__track--right" style={{ "--dur": `${speed2}s` }}>
             {[...ROW_2, ...ROW_2].map((logo, i) => (
-              <LogoItem key={`r2-${i}`} logo={logo} />
+              <LogoItem key={`r2-${i}`} logo={logo} duplicate={i >= ROW_2.length} />
             ))}
           </div>
         </div>
@@ -191,7 +212,7 @@ export default function LogoMarquee({ speed1 = 92, speed2 = 102, speed3 = 112 })
         <div className="lm__row">
           <div className="lm__track lm__track--left" style={{ "--dur": `${speed3}s` }}>
             {[...ROW_3, ...ROW_3].map((logo, i) => (
-              <LogoItem key={`r3-${i}`} logo={logo} />
+              <LogoItem key={`r3-${i}`} logo={logo} duplicate={i >= ROW_3.length} />
             ))}
           </div>
         </div>
@@ -361,9 +382,11 @@ export default function LogoMarquee({ speed1 = 92, speed2 = 102, speed3 = 112 })
  * also drops 112 hover listeners and 112 useState hooks from the tree, which is
  * what makes a per-frame cursor effect affordable here.
  */
-function LogoItem({ logo }) {
+// The second copy of each row only exists for the seamless loop, so screen
+// readers skip it instead of hearing every client twice.
+function LogoItem({ logo, duplicate = false }) {
   return (
-    <div className="lmi">
+    <div className="lmi" aria-hidden={duplicate || undefined}>
       <Image
         src={logo.src}
         alt={logo.name}

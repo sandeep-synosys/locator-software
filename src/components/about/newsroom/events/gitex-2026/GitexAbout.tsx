@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { ABOUT, GITEX_SUMMIT_HREF } from './gitex-2026-content'
-import { GITEX_ASSETS } from './gitex-2026-data'
+import { GITEX_ASSETS, GITEX_BANNER_ALT } from './gitex-2026-data'
 import { Bar, KeepDates, Paras } from './GitexText'
 
 /* "GITEX GLOBAL 2026: Where Global Technology Meets Business": the event
@@ -132,7 +132,7 @@ export default function GitexAbout() {
 
           <article className="gxa-card" data-reveal data-reveal-delay="120">
             <div className="gxa-art gxa-art--expo" aria-hidden="true">
-              <Image src={`${GITEX_ASSETS}/hero-banner.webp`} alt="" fill sizes="(max-width: 980px) 200vw, 120vw" />
+              <Image src={`${GITEX_ASSETS}/hero-banner.webp`} alt={GITEX_BANNER_ALT} fill sizes="(max-width: 980px) 200vw, 120vw" />
               <span className="gxa-date">
                 <b>8–11</b>
                 <small>DEC</small>

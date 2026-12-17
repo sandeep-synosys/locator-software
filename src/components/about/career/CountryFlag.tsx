@@ -64,7 +64,7 @@ export default function CountryFlag({ country, size = 20 }: { country: string; s
     <span style={shell} aria-hidden="true">
       <Image
         src={src}
-        alt=""
+        alt={`Flag of ${country}`}
         width={size}
         height={size}
         style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}

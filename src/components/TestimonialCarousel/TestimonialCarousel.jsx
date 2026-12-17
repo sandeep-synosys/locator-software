@@ -740,7 +740,7 @@ function Avatar({ src, name, logo = false }) {
   return (
     <img
       src={src}
-      alt={name}
+      alt={logo ? `${name} logo` : name}
       loading="lazy"
       onError={() => setFailed(true)}
       style={{

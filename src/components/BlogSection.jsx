@@ -13,7 +13,7 @@ const POSTS = [
     excerpt:
       "Whether you're managing delivery vans, heavy trucks, or service vehicles, staying in control of operations is crucial. Today's fleet tracking software does far more than just show vehicle locations — it gives you full control of your mobile workforce in real-time.",
     image: "/blog/fleet-tracking.png",
-    alt: "Fleet Tracking Software",
+    alt: "Fleet tracking software following LOCATOR trucks across the Dubai skyline on web and mobile",
     href: "/about/newsroom/blog/fleet-tracking-software-real-time-vehicle-management",
   },
   {
@@ -25,7 +25,7 @@ const POSTS = [
     excerpt:
       "Whether you're managing delivery fleets, service vehicles, or mobile field teams, staying in control of operations is key to success. Modern GPS tracking is no longer just about showing vehicle locations — it's about managing your entire field workflow smarter and faster.",
     image: "/blog/optimized-gps.png",
-    alt: "Optimized GPS & Field Tools",
+    alt: "Car tracked in real time on a mobile GPS map against the Dubai skyline",
     href: "/about/newsroom/blog/the-tracking-edge-optimized-gps-and-field-tools",
   },
 ];

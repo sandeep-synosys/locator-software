@@ -314,7 +314,7 @@ export default function SocialPreviewCard({ post }: { post: SocialPost }) {
         {/* <Image src={post.image} alt="" fill sizes="(max-width: 1040px) 100vw, 700px" /> */}
         <img
           src={post.image}
-          alt=""
+          alt={post.alt ?? ''}
           className="nsc-image"
         />
           {post.type === 'video' && (

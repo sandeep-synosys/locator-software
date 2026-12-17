@@ -44,7 +44,7 @@ const IM_CAR_VIEW_EXT: Record<string, string> = { top: 'webp', left: 'webp' }
 function IMCarViewIcon({ view, active, onClick }: { view: string; active: boolean; onClick: () => void }) {
   return (
     <div onClick={onClick} style={{ width: 42, height: 42, borderRadius: '50%', border: active ? '2px solid #1e293b' : '2px solid #e2e8f0', background: active ? '#f1f5f9' : '#fff', cursor: 'pointer', display: 'grid', placeItems: 'center', overflow: 'hidden', padding: 4 }}>
-      <img src={`/cars/car-${view}.svg`} alt={view} style={{ width: '100%', height: '100%', objectFit: 'contain', opacity: active ? 1 : 0.5 }} />
+      <img src={`/cars/car-${view}.svg`} alt={`Car ${view} view`} style={{ width: '100%', height: '100%', objectFit: 'contain', opacity: active ? 1 : 0.5 }} />
     </div>
   )
 }
@@ -100,7 +100,7 @@ function IMWebDashboard() {
               <button onClick={() => { const idx = IM_CAR_VIEWS.indexOf(carView); setCarView(IM_CAR_VIEWS[(idx - 1 + 5) % 5]) }} style={{ position: 'absolute', left: 8, top: '50%', transform: 'translateY(-50%)', width: 32, height: 32, borderRadius: '50%', border: '2px solid #cbd5e1', background: '#fff', cursor: 'pointer', display: 'grid', placeItems: 'center', zIndex: 5 }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" strokeWidth="2.5"><path d="M15 18l-6-6 6-6" /></svg>
               </button>
-              <img src={`/cars/car-${carView}.${IM_CAR_VIEW_EXT[carView] ?? 'png'}`} alt={carView} style={{ maxWidth: '80%', maxHeight: '85%', objectFit: 'contain' }} />
+              <img src={`/cars/car-${carView}.${IM_CAR_VIEW_EXT[carView] ?? 'png'}`} alt={`Car ${carView} view`} style={{ maxWidth: '80%', maxHeight: '85%', objectFit: 'contain' }} />
               {carView === 'front' && (
                 <>
                   <div style={{ position: 'absolute', left: '18%', top: '30%', width: 70, height: 70, borderRadius: '50%', border: '2px solid #ef4444', opacity: 0.5 }} />
@@ -244,7 +244,7 @@ function IMDetailScreen({ onRecords }: { onRecords: () => void }) {
   return (
     <div style={{ flex: 1, overflowY: 'auto', background: '#F0F4F7' }}>
       <div style={{ margin: 14, background: '#fff', borderRadius: 16, padding: 16, position: 'relative', boxShadow: '0 1px 4px rgba(0,0,0,.04)' }}>
-        <img src="/cars/car-top.webp" alt="car top" style={{ width: '100%', maxHeight: 160, objectFit: 'contain' }} />
+        <img src="/cars/car-top.webp" alt="Car top view" style={{ width: '100%', maxHeight: 160, objectFit: 'contain' }} />
         <div style={{ position: 'absolute', top: 12, right: 12, width: 52, height: 52, borderRadius: '50%', background: '#22c55e', display: 'grid', placeItems: 'center', color: '#fff', fontSize: 'var(--f-20)', fontWeight: 600, boxShadow: '0 2px 8px rgba(34,197,94,.4)' }}>83</div>
       </div>
       <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginBottom: 10 }}>
@@ -321,7 +321,7 @@ function IMNewInspectionForm({ onBack, onSave }: { onBack: () => void; onSave: (
         <IMCollapsible title="Mandatory" items={IM_MANDATORY} mode="form" checked={formChecked} onToggle={toggleCheck} />
         <IMCollapsible title="Optional" items={IM_OPTIONAL} mode="form" checked={formChecked} onToggle={toggleCheck} />
         <div style={{ background: '#fff', borderRadius: 14, padding: 16, marginBottom: 12, position: 'relative', border: '1px solid #f0f0f0' }}>
-          <img src="/cars/car-left.webp" alt="car side" style={{ width: '100%', maxHeight: 140, objectFit: 'contain' }} />
+          <img src="/cars/car-left.webp" alt="Car side view" style={{ width: '100%', maxHeight: 140, objectFit: 'contain' }} />
           <button style={{ position: 'absolute', bottom: 12, right: 12, width: 40, height: 40, borderRadius: 8, background: '#2563eb', border: 'none', color: '#fff', cursor: 'pointer', display: 'grid', placeItems: 'center', boxShadow: '0 2px 8px rgba(37,99,235,.3)' }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2"><path d="M17 3a2.828 2.828 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z" /></svg>
           </button>

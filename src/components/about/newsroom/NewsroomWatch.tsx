@@ -160,7 +160,7 @@ export default function NewsroomWatch({ request }: { request?: WatchRequest | nu
             >
               <Image
                 src={active.image}
-                alt=""
+                alt={active.alt ?? ''}
                 fill
                 priority
                 sizes="(max-width: 1040px) 100vw, 860px"
@@ -216,7 +216,7 @@ export default function NewsroomWatch({ request }: { request?: WatchRequest | nu
 
         <button type="button" className="nyw-row" data-active="true" onClick={() => setPlaying(true)} aria-label={`Play ${active.title}`}>
           <span className="nyw-thumb">
-            <Image src={active.image} alt="" fill sizes="158px" />
+            <Image src={active.image} alt={active.alt ?? ''} fill sizes="158px" />
             <span className="nyw-nowplaying">Now playing</span>
           </span>
           <span>
@@ -236,7 +236,7 @@ export default function NewsroomWatch({ request }: { request?: WatchRequest | nu
             }}
           >
             <span className="nyw-thumb">
-              <Image src={v.image} alt="" fill sizes="158px" />
+              <Image src={v.image} alt={v.alt ?? ''} fill sizes="158px" />
               {v.duration && <span className="nyw-thumb-dur">{v.duration}</span>}
             </span>
             <span>

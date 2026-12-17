@@ -85,6 +85,8 @@ const ALERTS: Alert[] = [
 
 const N = ALERTS.length
 const IMAGE_LIST = Array.from(new Set(ALERTS.map(a => a.image)))
+const alertAlt = (a: { title: string }) => `${a.title.replace('\n', ' ')} — AI dashcam driver monitoring`
+const IMAGE_ALT: Record<string, string> = Object.fromEntries(ALERTS.map(a => [a.image, alertAlt(a)]))
 const IMG_SIZES = '(max-width: 800px) 0px, 46vw'
 
 const clamp01 = (v: number) => Math.min(Math.max(v, 0), 1)
@@ -349,7 +351,7 @@ export default function VideoTelematicsAlertsScroll() {
         {/* Preload every slide image so each appears instantly */}
         <div aria-hidden="true" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', opacity: 0, pointerEvents: 'none', top: 0, left: -9999 }}>
           {IMAGE_LIST.map(src => (
-            <Image key={src} src={src} alt="" width={880} height={560} sizes={IMG_SIZES} loading="eager" onLoad={() => markLoaded(src)} />
+            <Image key={src} src={src} alt={IMAGE_ALT[src] ?? ''} width={880} height={560} sizes={IMG_SIZES} loading="eager" onLoad={() => markLoaded(src)} />
           ))}
         </div>
 
@@ -454,7 +456,7 @@ export default function VideoTelematicsAlertsScroll() {
                   </div>
                   <Image
                     src={alert.image}
-                    alt={`${alert.title.replace('\n', ' ')} — AI dashcam driver monitoring`}
+                    alt={alertAlt(alert)}
                     width={alert.imageW}
                     height={alert.imageH}
                     sizes={IMG_SIZES}

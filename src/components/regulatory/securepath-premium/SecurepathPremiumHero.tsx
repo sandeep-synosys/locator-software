@@ -173,7 +173,7 @@ export default function SecurepathPremiumHero() {
         <div className="spp-photo" aria-hidden="true">
           <Image
             src="/regulatory/securepath-premium/securepath-premium-hero-banner.webp"
-            alt=""
+            alt="Aerial night view of traffic on a busy multi-lane highway"
             fill
             priority
             sizes="100vw"

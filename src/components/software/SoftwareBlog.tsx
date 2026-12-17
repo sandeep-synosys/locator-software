@@ -90,7 +90,7 @@ export default function SoftwareBlog({ tag, limit = 3 }: { tag?: string | string
 
                   {/* Image with overlay */}
                   <div style={{ position: 'relative', height: '200px', overflow: 'hidden', flexShrink: 0, background: '#dde5f0' }}>
-                    <Image src={post.hero.src} alt={post.title} fill className="bc-img" style={{ objectFit: 'cover' }} />
+                    <Image src={post.hero.src} alt={post.hero.alt} fill className="bc-img" style={{ objectFit: 'cover' }} />
                     {/* Dark gradient at bottom */}
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(8,14,50,.65) 0%, rgba(8,14,50,.15) 40%, transparent 100%)' }} />
                     {/* Category pill over image */}

@@ -467,7 +467,7 @@ export default function NewsroomRail() {
             {REVIEW_VIDEOS.map((v) => (
               <a key={v.id} href={v.href} className="nrr-vid">
                 <div className="nrr-thumb">
-                  <Image src={v.image} alt="" fill sizes="100px" />
+                  <Image src={v.image} alt={v.alt ?? ''} fill sizes="100px" />
                   <span className="nrr-play"><span>
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5Z" /></svg>
                   </span></span>

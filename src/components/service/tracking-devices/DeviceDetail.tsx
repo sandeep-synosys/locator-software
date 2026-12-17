@@ -104,7 +104,7 @@ export default function DeviceDetail({ device }: { device: Device }) {
               {device.image ? (
                 <Image
                   src={device.image}
-                  alt={device.name}
+                  alt={device.imageAlt ?? device.name}
                   width={device.imageW ?? 1000}
                   height={device.imageH ?? 1000}
                   priority
