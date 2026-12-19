@@ -80,7 +80,7 @@ export async function POST(request: Request) {
   if (!/^\+\d{1,4}$/.test(countryCode) || !/^[\d\s().+-]{4,30}$/.test(phone)) {
     return failure('Please enter a valid phone number and country code.')
   }
-  if (!['yes', 'no'].includes(screeningAnswer)) return failure('Please answer the screening question.')
+  // if (!['yes', 'no'].includes(screeningAnswer)) return failure('Please answer the screening question.')
   if ([firstName, lastName].some(value => value.length > 100 || /[\r\n]/.test(value)) ||
       address.length > 500 || coverLetter.length > 10000 || onsite.length > 2000 || salary.length > 500 ||
       experienceValues.length > 20 || experienceValues.some(value => typeof value !== 'string' || value.length > 1000)) {
@@ -106,7 +106,7 @@ export async function POST(request: Request) {
         jobTitle: job.title, jobLocation: job.location, firstName, lastName, email,
         phone: `${countryCode} ${phone}`, address,
         experiences: experienceValues.map(value => String(value).trim()).filter(Boolean),
-        coverLetter, onsite, salary, screeningQuestion: job.screeningQuestion, screeningAnswer,
+        coverLetter, onsite, salary, screeningQuestion: job.screeningQuestion || '', screeningAnswer,
       }),
       attachments: [{
         filename: resume.name.replace(/[\\/\x00-\x1f\x7f]/g, '_').slice(-120),

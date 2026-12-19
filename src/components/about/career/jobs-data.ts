@@ -8,9 +8,11 @@ export type Job = {
   type: string
   intro: string
   responsibilities: string[]
-  requirements: string[]
+  requirements: string[],
+  addedAdvantage?: string[],
+  extraNotes?: string[],
   /** Single yes/no screening question shown on the application form. */
-  screeningQuestion: string
+  screeningQuestion?: string
 }
 
 export const JOBS: Job[] = [
@@ -99,6 +101,38 @@ export const JOBS: Job[] = [
       'Male candidates, preferably from India.',
     ],
     screeningQuestion: 'Do you have hands-on field installation experience (CCTV, GPS trackers, or auto electrical)?',
+  },
+  {
+    slug: 'creative-video-producer',
+    title: 'Creative Video Producer – AI & Digital Content',
+    department: 'Media',
+    country: 'India',
+    location: 'UL Cyber Park',
+    type: 'On-site · Full-time',
+    intro:
+      'We are looking for a creative video professional with strong video editing, visual storytelling and AI video creation skills to develop engaging content for LOCATOR, a technology brand focused on IoT, AI and mobility solutions.',
+    responsibilities: [
+      'Conceptualize and create videos for corporate and personal branding.',
+      'Produce creative AI-generated and AI-enhanced video content.',
+      'Edit customer testimonials, success stories and employee branding videos.',
+      'Edit podcasts, reels and short-form social media content.',
+      'Create product explainer videos, promotional content and motion graphics',
+      'Explore emerging AI tools and creative video production techniques.'
+    ],
+    requirements: [
+      'Proficiency in Premiere Pro, After Effects, DaVinci Resolve or equivalent tools.',
+      'Experience with AI video tools such as Runway, Kling AI, Veo, HeyGen or similar platforms.',
+      'Strong creative thinking, visual storytelling and video editing skills.',
+      'Knowledge of motion graphics, colour grading and sound editing.',
+      'Ability to independently transform ideas into engaging video content.',
+    ],
+    addedAdvantage: [
+      'Proficiency in videography, including camera operation, framing, composition, lighting and audio recording.'
+    ],
+    extraNotes: [
+      'Ideal Candidate: A creative thinker with a passion for technology, AI and digital storytelling, who demonstrates ownership, attention to detail and accountability.',
+      'Interested candidates must apply with their CV and video portfolio/showreel.'
+    ],
   },
 ]
 
