@@ -164,12 +164,12 @@ export const GITEX_2026_PHOTOS: GalleryPhoto[] = [
     width: 5712,
     height: 4284,
   },
-  {
-    src: `${GITEX_2026_GALLERY_ASSETS}/locator-gitex-global-2026-aisle-conversation-2.webp`,
-    alt: 'LOCATOR team members talking with a visitor in the GITEX GLOBAL exhibition aisle',
-    width: 5712,
-    height: 4284,
-  },
+  // {
+  //   src: `${GITEX_2026_GALLERY_ASSETS}/locator-gitex-global-2026-aisle-conversation-2.webp`,
+  //   alt: 'LOCATOR team members talking with a visitor in the GITEX GLOBAL exhibition aisle',
+  //   width: 5712,
+  //   height: 4284,
+  // },
   {
     src: `${GITEX_2026_GALLERY_ASSETS}/locator-gitex-global-2026-app-demo-on-video-wall.webp`,
     alt: 'LOCATOR team member speaking with visitors in front of the LOCATOR app shown on the stand’s video wall',
