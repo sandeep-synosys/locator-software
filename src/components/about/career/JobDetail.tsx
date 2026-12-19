@@ -297,6 +297,23 @@ export default function JobDetail({ job }: { job: Job }) {
                 {job.requirements.map((r) => <li key={r}>{r}</li>)}
               </ul>
 
+              {job.addedAdvantage && (
+                <>
+                  <h3 className="jd-list-h">Added Advantage</h3>
+                  <ul className="jd-list">
+                    {job.addedAdvantage.map((r) => <li key={r}>{r}</li>)}
+                  </ul>
+                </>
+              )}
+
+              {job.extraNotes && (
+                <>
+                  <h3 className="jd-list-h">Additional Informations</h3>
+                  <ul className="jd-list">
+                  {job.extraNotes.map((r) => <li key={r}>{r}</li>)}
+                  </ul>
+                </>
+              )}
               <button className="jd-apply-cta" onClick={() => setTab('application')}>
                 Apply for this role
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -411,26 +428,27 @@ export default function JobDetail({ job }: { job: Job }) {
                 <label className="jd-label" htmlFor="jd-salary">What is your salary expectation?<b> *</b></label>
                 <textarea id="jd-salary" name="salary" className="jd-textarea" required style={{ minHeight: '70px' }} placeholder="e.g. AED 3,000 / month" />
               </div>
-
-              <div className="jd-field full">
-                <label className="jd-label" id="jd-screening-label">{job.screeningQuestion}<b> *</b></label>
-                <div className="jd-yn-row" role="radiogroup" aria-labelledby="jd-screening-label">
-                  <label>
-                    <input
-                      type="radio" name="screening" value="yes" required
-                      checked={screeningAnswer === 'yes'} onChange={() => setScreeningAnswer('yes')}
-                    />
-                    <span className="jd-yn-btn">Yes</span>
-                  </label>
-                  <label>
-                    <input
-                      type="radio" name="screening" value="no" required
-                      checked={screeningAnswer === 'no'} onChange={() => setScreeningAnswer('no')}
-                    />
-                    <span className="jd-yn-btn">No</span>
-                  </label>
+              {job.screeningQuestion &&(
+                <div className="jd-field full">
+                  <label className="jd-label" id="jd-screening-label">{job.screeningQuestion}<b> *</b></label>
+                  <div className="jd-yn-row" role="radiogroup" aria-labelledby="jd-screening-label">
+                    <label>
+                      <input
+                        type="radio" name="screening" value="yes" required
+                        checked={screeningAnswer === 'yes'} onChange={() => setScreeningAnswer('yes')}
+                      />
+                      <span className="jd-yn-btn">Yes</span>
+                    </label>
+                    <label>
+                      <input
+                        type="radio" name="screening" value="no" required
+                        checked={screeningAnswer === 'no'} onChange={() => setScreeningAnswer('no')}
+                      />
+                      <span className="jd-yn-btn">No</span>
+                    </label>
+                  </div>
                 </div>
-              </div>
+              )}
 
               <PrivacyNotice>We use your application details to assess your suitability for the role.</PrivacyNotice>
               {submitError && (
