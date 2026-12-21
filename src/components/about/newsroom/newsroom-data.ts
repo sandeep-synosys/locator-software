@@ -12,6 +12,7 @@ export type NewsCategory =
   | 'social'
   | 'media'
   | 'blog'
+  | 'gallery'
 
 export type NewsItem = {
   id: string
@@ -49,6 +50,8 @@ export type NewsItem = {
   /** ISO publish time; when set, the "x ago" label is computed from it so it never goes stale. */
   publishedAt?: string
   href: string
+  /** Link text at the bottom of the card. Defaults to "Read More →". */
+  cta?: string
   /** Promotes the item into the big featured slot on the "All" tab. */
   featured?: boolean
 }
@@ -63,6 +66,7 @@ export const TABS: { id: NewsCategory | 'all'; label: string }[] = [
   { id: 'social', label: 'Social Feed' },
   { id: 'media', label: 'Media Coverage' },
   { id: 'blog', label: 'Blog' },
+  { id: 'gallery', label: 'Gallery' },
 ]
 
 export const CATEGORY_LABEL: Record<NewsCategory, string> = {
@@ -74,6 +78,7 @@ export const CATEGORY_LABEL: Record<NewsCategory, string> = {
   social: 'Social',
   media: 'Media Coverage',
   blog: 'Blog',
+  gallery: 'Gallery',
 }
 
 // Chip colours per category — kept here rather than in CSS so a new category
@@ -90,6 +95,7 @@ export const CATEGORY_COLOR: Record<NewsCategory, string> = {
   social: '#2563eb',
   media: '#475569',
   blog: '#4d94ff',
+  gallery: '#1a56db',
 }
 
 /** Events listing page (the Events tab's "View all events" link). */
@@ -98,6 +104,9 @@ export const EVENTS_BASE = '/about/newsroom/events'
 export const GITEX_2026_HREF = `${EVENTS_BASE}/locator-at-gitex-global-2026`
 /** The post-show GITEX GLOBAL 2026 article (industry insights). */
 export const GITEX_2026_INSIGHTS_HREF = `${EVENTS_BASE}/locator-gitex-global-2026-industry-insights`
+/** Photo galleries. There is no gallery index page yet, only one page per gallery. */
+export const GALLERY_BASE = '/about/newsroom/gallery'
+export const GITEX_2026_GALLERY_HREF = `${GALLERY_BASE}/gitex-global-2026`
 
 export const NEWS_ITEMS: NewsItem[] = [
   // Newest event article, so it leads the Events tab and the events page.
@@ -1108,3 +1117,25 @@ export const BLOG_POSTS: NewsItem[] = MIGRATED_POSTS.map((p) => ({
   date: p.dateLabel,
   href: blogHref(p.slug),
 }))
+
+// The Gallery tab (temporary, until galleries come from the CMS). Like Blog it
+// has its own array, so gallery cards never appear on "All", in the rail or on
+// the Events page. The photos themselves live in ./gallery/gitex-2026-gallery.ts.
+export const GALLERY_ITEMS: NewsItem[] = [
+  {
+    id: 'gitex-2026-gallery',
+    category: 'gallery',
+    tag: 'Gallery',
+    title: 'GITEX GLOBAL 2026 Photo Gallery',
+    excerpt:
+      'Moments from LOCATOR’s stand H15-5 at GITEX GLOBAL 2026 in Dubai: live demos, conversations with fleet leaders and our team on the show floor.',
+    // Same artwork and framing as the GITEX event card.
+    image: '/newsroom/locator-gitex-global-2026.webp',
+    alt: 'LOCATOR at GITEX GLOBAL 2026',
+    fit: 'contain',
+    imageAspect: '1536 / 1024',
+    date: 'Dec 14, 2026',
+    href: GITEX_2026_GALLERY_HREF,
+    cta: 'View Gallery →',
+  },
+]
