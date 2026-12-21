@@ -426,7 +426,7 @@ export default function JobDetail({ job }: { job: Job }) {
 
               <div className="jd-field full">
                 <label className="jd-label" htmlFor="jd-salary">What is your salary expectation?<b> *</b></label>
-                <textarea id="jd-salary" name="salary" className="jd-textarea" required style={{ minHeight: '70px' }} placeholder={job.country === 'India' ? 'Rupees / month' : 'e.g. AED 3,000 / month'} />
+                <textarea id="jd-salary" name="salary" className="jd-textarea" required style={{ minHeight: '70px' }} placeholder={job.country === 'India' ? 'Rupees / month' : 'e.g. AED / month'} />
               </div>
               {job.screeningQuestion &&(
                 <div className="jd-field full">
