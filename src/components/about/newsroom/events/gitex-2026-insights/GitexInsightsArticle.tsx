@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import GitexInsightsVideo from './GitexInsightsVideo'
 import { EVENTS_BASE } from '../../newsroom-data'
 import {
   INSIGHTS_AI,
@@ -161,10 +162,20 @@ export default function GitexInsightsArticle() {
         .gia-img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #e7ecf6; background: #f4f7fd; }
 
         .gia-video {
-          margin: clamp(26px,3vw,40px) 0; border-radius: 18px; overflow: hidden;
+          position: relative; margin: clamp(26px,3vw,40px) 0; border-radius: 18px; overflow: hidden;
           background: #0b1220; aspect-ratio: 16 / 9;
         }
         .gia-video video { display: block; width: 100%; height: 100%; object-fit: contain; background: #0b1220; }
+        .gia-video-toggle {
+          position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%);
+          display: grid; place-items: center; width: clamp(48px,6vw,72px); aspect-ratio: 1;
+          border: 2px solid #fff; border-radius: 50%; background: transparent; color: #fff; cursor: pointer;
+          transition: opacity .18s ease;
+        }
+        .gia-video-toggle svg { width: 58%; height: 58%; filter: drop-shadow(0 2px 4px rgba(0,0,0,.75)); }
+        .gia-video[data-controls-visible="false"] .gia-video-toggle { opacity: 0; pointer-events: none; }
+        .gia-video-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) { .gia-video-toggle { transition: none; } }
 
         .gia-stats {
           display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px;
@@ -263,18 +274,7 @@ export default function GitexInsightsArticle() {
             <Para key={i} segs={segs} />
           ))}
 
-          <div className="gia-video">
-            <video
-              controls
-              preload="none"
-              playsInline
-              poster={INSIGHTS_VIDEO.poster}
-              aria-label={INSIGHTS_VIDEO.title}
-              title={INSIGHTS_VIDEO.title}
-            >
-              <source src={INSIGHTS_VIDEO.src} type="video/mp4" />
-            </video>
-          </div>
+          <GitexInsightsVideo {...INSIGHTS_VIDEO} />
 
           <h2 className="gia-h2">{INSIGHTS_PLATFORM.h2}</h2>
           {INSIGHTS_PLATFORM.before.map((t) => (

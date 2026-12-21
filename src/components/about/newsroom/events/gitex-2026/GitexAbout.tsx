@@ -1,13 +1,16 @@
 import Image from 'next/image'
+import { GITEX_2026_INSIGHTS_HREF } from '../../newsroom-data'
 import { ABOUT, GITEX_SUMMIT_HREF } from './gitex-2026-content'
 import { GITEX_ASSETS, GITEX_BANNER_ALT } from './gitex-2026-data'
 import { Bar, KeepDates, Paras } from './GitexText'
-
+import Link from 'next/link'
 /* "GITEX GLOBAL 2026: Where Global Technology Meets Business": the event
    overview, a five-day strip (Summit on day one, Expo on days two to five) and
    one card per venue. The Summit heading links to the GITEX conference
    overview, as the brief asks. */
 const DAYS = ['7', '8', '9', '10', '11']
+// const COVERAGE_URL = `https://locator-dev.vercel.app${GITEX_2026_INSIGHTS_HREF}`
+const COVERAGE_URL = GITEX_2026_INSIGHTS_HREF
 
 export default function GitexAbout() {
   const summitLink = 'GITEX Summit'
@@ -32,6 +35,9 @@ export default function GitexAbout() {
         .gxa-day--summit small { color: #9db7ff; }
         .gxa-day--expo { background: #1360ee; border-color: #1360ee; color: #fff; }
         .gxa-day--expo small { color: #cfe0ff; }
+        .gxa-day--link { text-decoration: none; }
+        .gxa-day--link:hover, .gxa-day--link:focus-visible { background: #0d4ec5; color: #fff; }
+        .gxa-day--link:focus-visible { outline: 2px solid #0d1f4f; outline-offset: 3px; }
         .gxa-span { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(8px,1vw,14px); margin: 10px 0 clamp(20px,2.2vw,30px); }
         .gxa-span span {
           display: flex; align-items: center; justify-content: center; gap: 10px; height: 30px; border-radius: 999px;
@@ -78,13 +84,28 @@ export default function GitexAbout() {
           </div>
         </div>
 
-        <div className="gxa-days" data-reveal aria-hidden="true">
-          {DAYS.map((d, i) => (
-            <div key={d} className={`gxa-day ${i === 0 ? 'gxa-day--summit' : 'gxa-day--expo'}`}>
-              <b>{d}</b>
-              <small>DEC</small>
-            </div>
-          ))}
+        <div className="gxa-days" data-reveal>
+          {DAYS.map((day) =>
+            day === '8' || day === '9' ? (
+              <Link
+                key={day}
+                className="gxa-day gxa-day--expo gxa-day--link"
+                href={GITEX_2026_INSIGHTS_HREF}
+                aria-label={`Read GITEX coverage for ${day} December`}
+              >
+                <b>{day}</b>
+                <small>DEC</small>
+              </Link>
+            ) : (
+              <div
+                key={day}
+                className={`gxa-day ${day === '7' ? 'gxa-day--summit' : 'gxa-day--expo'}`}
+              >
+                <b>{day}</b>
+                <small>DEC</small>
+              </div>
+            ),
+          )}
         </div>
         <div className="gxa-span" data-reveal aria-hidden="true">
           <span>Summit</span>

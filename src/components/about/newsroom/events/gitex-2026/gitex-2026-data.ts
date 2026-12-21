@@ -1,6 +1,11 @@
 // GITEX GLOBAL 2026 event page: event facts and the team poster list.
 export const GITEX_ASSETS = '/newsroom/events/gitex-global-2026'
 
+export const GITEX_AUTHOR = {
+  name: 'Sankeerth V K',
+  linkedin: 'https://www.linkedin.com/in/sankeerth-v-k?utm_source=share_via&utm_content=profile&utm_medium=member_ios',
+}
+
 /** Alt text for the Expo City Dubai banner (hero and About card). */
 export const GITEX_BANNER_ALT =
   'Expo City Dubai buildings and the Al Wasl dome lit up, the venue of GITEX GLOBAL 2026'
