@@ -6,7 +6,7 @@
 
 import { GITEX_2026_HREF } from '../../newsroom-data'
 
-export type Seg = string | { text: string; href: string }
+export type Seg = string | { text: string; href: string; newTab?: boolean }
 
 export const INSIGHTS_ASSETS = '/newsroom/events/locator-gitex-global-2026-industry-insights'
 
@@ -31,10 +31,10 @@ export type InsightsImage = { src: string; alt: string; width: number; height: n
 
 export const INSIGHTS_IMAGES = {
   stand: {
-    src: `${INSIGHTS_ASSETS}/locator-gitex-global-2026-exhibition-stand.webp`,
+    src: `${INSIGHTS_ASSETS}/locator-gitex-global-2026-exhibition-stand-v2.webp`,
     alt: 'LOCATOR exhibition stand at GITEX GLOBAL 2026',
-    width: 2400,
-    height: 1600,
+    width: 1280,
+    height: 960,
   },
   plaza: {
     src: `${INSIGHTS_ASSETS}/gitex-global-2026-entrance-plaza-expo-city-dubai.webp`,
@@ -116,17 +116,24 @@ export const INSIGHTS_INDUSTRIES: { h2: string; body: Seg[][] } = {
   ],
 }
 
+const waslLink = { text: 'Wasl Properties', href: 'https://www.wasl.ae/en', newTab: true }
+const visiontechLink = {
+  text: 'Visiontech Systems International LLC',
+  href: 'https://www.visiontechme.com/index.php',
+  newTab: true,
+}
+
 export const INSIGHTS_CUSTOMERS = {
   h2: 'Customer Engagement: Connecting Technology with Real Business Requirements',
   intro:
     'Direct engagement with customers remains an important part of LOCATOR’s development process. The exhibition enabled our team to discuss business challenges, demonstrate platform capabilities and gather feedback that can inform future solutions.',
   stories: [
     {
-      h3: 'Exploring the Future of Facility Management with Wasl Properties',
+      h3: ['Exploring the Future of Facility Management with ', waslLink],
       image: 'wasl' as const,
       side: 'right' as const,
       body: [
-        'LOCATOR welcomed Mr. Nitish Sharma and the team from Wasl Properties to its exhibition stand.',
+        ['LOCATOR welcomed Mr. Nitish Sharma and the team from ', waslLink, ' to its exhibition stand.'],
         'The discussion focused on facility management operations, changing industry requirements and how intelligent technologies could support service delivery and workforce coordination.',
         'Their insights and feedback provided valuable inputs for consideration as LOCATOR continues developing its dedicated Facility Management solution.',
         'Discussions also explored potential areas of future collaboration and the application of artificial intelligence within facility management workflows.',
@@ -134,11 +141,11 @@ export const INSIGHTS_CUSTOMERS = {
       ],
     },
     {
-      h3: 'Strengthening Customer Relationships with Visiontech Systems International LLC',
+      h3: ['Strengthening Customer Relationships with ', visiontechLink],
       image: 'visiontech' as const,
       side: 'left' as const,
       body: [
-        'LOCATOR welcomed Mr. Yawar Saeed, CTO of Visiontech Systems International LLC, and his team to its exhibition stand.',
+        ['LOCATOR welcomed Mr. Yawar Saeed, CTO of ', visiontechLink, ', and his team to its exhibition stand.'],
         'As an existing client, Visiontech shared its expansion plans and upcoming projects in Saudi Arabia and Africa.',
         'The engagement included a walkthrough of LOCATOR’s platform modules, demonstrating its expanded capabilities and exploring potential B2B opportunities aligned with Visiontech’s growing business requirements.',
         'LOCATOR also committed to developing a customised module tailored to Visiontech’s specific requirements.',

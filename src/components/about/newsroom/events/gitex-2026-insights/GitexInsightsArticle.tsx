@@ -37,21 +37,26 @@ function LinkedInIcon() {
   )
 }
 
-/** A paragraph whose segments may be internal links. */
-function Para({ segs }: { segs: Seg[] }) {
-  return (
-    <p className="gia-p">
-      {segs.map((s, i) =>
-        typeof s === 'string' ? (
-          s
-        ) : (
-          <Link key={i} href={s.href} className="gia-link">
-            {s.text}
-          </Link>
-        ),
-      )}
-    </p>
+function InlineText({ segs }: { segs: Seg[] }) {
+  return segs.map((segment, i) =>
+    typeof segment === 'string' ? (
+      segment
+    ) : (
+      <Link
+        key={i}
+        href={segment.href}
+        className="gia-link"
+        target={segment.newTab ? '_blank' : undefined}
+        rel={segment.newTab ? 'noopener' : undefined}
+      >
+        {segment.text}
+      </Link>
+    ),
   )
+}
+
+function Para({ segs }: { segs: Seg[] }) {
+  return <p className="gia-p"><InlineText segs={segs} /></p>
 }
 
 function Photo({ image, sizes, className }: { image: InsightsImage; sizes: string; className?: string }) {
@@ -150,6 +155,7 @@ export default function GitexInsightsArticle() {
         }
         .gia-link { color: #1360ee; font-weight: 600; text-decoration: none; }
         .gia-link:hover { text-decoration: underline; }
+        .gia-h3 .gia-link { font-weight: inherit; }
 
         .gia-figure { margin: clamp(26px,3vw,40px) 0; }
         .gia-img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #e7ecf6; background: #f4f7fd; }
@@ -299,11 +305,11 @@ export default function GitexInsightsArticle() {
           <h2 className="gia-h2">{INSIGHTS_CUSTOMERS.h2}</h2>
           <p className="gia-p">{INSIGHTS_CUSTOMERS.intro}</p>
           {INSIGHTS_CUSTOMERS.stories.map((story) => (
-            <section key={story.h3} aria-labelledby={`gia-${story.image}`}>
-              <h3 className="gia-h3" id={`gia-${story.image}`}>{story.h3}</h3>
+            <section key={story.image} aria-labelledby={`gia-${story.image}`}>
+              <h3 className="gia-h3" id={`gia-${story.image}`}><InlineText segs={story.h3} /></h3>
               <Split image={INSIGHTS_IMAGES[story.image]} side={story.side}>
-                {story.body.map((t) => (
-                  <p key={t} className="gia-p">{t}</p>
+                {story.body.map((paragraph, i) => (
+                  <Para key={i} segs={typeof paragraph === 'string' ? [paragraph] : paragraph} />
                 ))}
               </Split>
             </section>
