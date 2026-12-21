@@ -65,7 +65,7 @@ export const INSIGHTS_IMAGES = {
 /** The exhibition film: a 1080p web copy of the supplied video, with a still from it as the poster. */
 export const INSIGHTS_VIDEO = {
   src: `${INSIGHTS_ASSETS}/locator-gitex-global-2026.mp4`,
-  poster: `${INSIGHTS_ASSETS}/locator-gitex-global-2026-video-poster.webp`,
+  poster: `${INSIGHTS_ASSETS}/locator-gitex-global-2026-video-thumpnail.webp`,
   title: 'LOCATOR at GITEX GLOBAL 2026',
   description: 'Highlights from the LOCATOR stand at GITEX GLOBAL 2026, Dubai Exhibition Centre, Expo City Dubai.',
   /** ISO 8601 duration (23 seconds). */
