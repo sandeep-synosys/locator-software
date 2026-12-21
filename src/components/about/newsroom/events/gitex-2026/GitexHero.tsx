@@ -67,6 +67,11 @@ export default function GitexHero() {
         .gxh-logo-locator { width: clamp(104px,10vw,170px); }
         .gxh-logo-gitex { width: clamp(92px,8.8vw,150px); justify-self: center; }
         .gxh-logo-synosys { width: clamp(110px,10.8vw,182px); justify-self: end; }
+        @media (min-width: 1024px) {
+          .gxh-logo-gitex {
+            transform: translateX(120px);
+          }
+        }
 
         .gxh-title {
           margin: 0; color: #2b2b2b; font-weight: 600;

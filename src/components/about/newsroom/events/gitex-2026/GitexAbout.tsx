@@ -115,7 +115,7 @@ export default function GitexAbout() {
         <div className="gxa-cards">
           <article className="gxa-card" data-reveal>
             <div className="gxa-art gxa-art--summit" aria-hidden="true">
-              <svg className="gxa-stage" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice">
+              {/* <svg className="gxa-stage" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice">
                 <g fill="#fff">
                   <path d="M60 0 L120 150 L0 150 Z" opacity=".07" />
                   <path d="M200 0 L270 150 L130 150 Z" opacity=".09" />
@@ -130,7 +130,13 @@ export default function GitexAbout() {
                     <circle key={x} cx={x} cy="190" r="12" />
                   ))}
                 </g>
-              </svg>
+              </svg> */}
+              <Image
+                src={`${GITEX_ASSETS}/gitex-summit-2026-hall.webp`}
+                alt="GITEX GLOBAL 2026 Summit conference hall"
+                fill
+                sizes="(max-width: 980px) 100vw, 40vw"
+              />
               <span className="gxa-date">
                 <b>7</b>
                 <small>DEC</small>
@@ -153,7 +159,7 @@ export default function GitexAbout() {
 
           <article className="gxa-card" data-reveal data-reveal-delay="120">
             <div className="gxa-art gxa-art--expo" aria-hidden="true">
-              <Image src={`${GITEX_ASSETS}/hero-banner.webp`} alt={GITEX_BANNER_ALT} fill sizes="(max-width: 980px) 200vw, 120vw" />
+              <Image src={`${GITEX_ASSETS}/GITEX-Dubai-1st-blog-image.webp`} alt={GITEX_BANNER_ALT} fill sizes="(max-width: 980px) 200vw, 120vw" />
               <span className="gxa-date">
                 <b>8–11</b>
                 <small>DEC</small>
