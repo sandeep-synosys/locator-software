@@ -12,8 +12,8 @@ export type CareerApplicationData = {
   coverLetter: string
   onsite: string
   salary: string
-  screeningQuestion: string
-  screeningAnswer: string
+  screeningQuestion?: string
+  screeningAnswer?: string
 }
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, char => ({
@@ -34,8 +34,12 @@ export function careerApplicationTemplate(data: CareerApplicationData) {
       { label: 'Cover letter', value: data.coverLetter || '—' },
       { label: 'On-site availability', value: data.onsite },
       { label: 'Salary expectation', value: data.salary },
-      { label: 'Screening question', value: data.screeningQuestion },
-      { label: 'Screening answer', value: data.screeningAnswer },
+      ...(data.screeningQuestion
+      ? [
+          { label: 'Screening question', value: data.screeningQuestion },
+          { label: 'Screening answer', value: data.screeningAnswer || 'Not provided' },
+        ]
+      : []),
     ].map(row => ({ label: row.label, value: escapeHtml(row.value) })),
   })
 }
