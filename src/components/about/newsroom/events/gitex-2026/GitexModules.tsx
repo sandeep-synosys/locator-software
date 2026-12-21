@@ -3,9 +3,7 @@ import { Bar, Paras } from './GitexText'
 import { GitexIcon, type GitexIconId } from './GitexIcons'
 
 /* "Developing Industry-Specific Modules Around Real Business Decisions".
-   The four starting points are marked "In development" (the brief: no launch
-   dates or features), and the other sectors appear only as examples. The
-   modules stay unlinked until they have pages. */
+   The four starting points and examples of other sectors. */
 const OTHER: { id: GitexIconId; label: string }[] = [
   { id: 'coldchain', label: 'Cold chain' },
   { id: 'waste', label: 'Waste collection' },
@@ -34,12 +32,6 @@ export default function GitexModules() {
         .gxm-tile i { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #fff; color: #1360ee; margin-bottom: clamp(16px,2vw,28px); }
         .gxm-tile i svg { width: 28px; height: 28px; }
         .gxm-tile strong { display: block; font-weight: 600; font-size: max(clamp(15px,1.15vw,18px), min(1.05vw, 24px)); line-height: 1.3; }
-        .gxm-status {
-          display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 4px 10px; border-radius: 999px;
-          background: rgba(255,177,61,.14); color: #ffc670; font-size: max(clamp(11px,.78vw,12.5px), min(.72vw, 17px)); font-weight: 600;
-        }
-        .gxm-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #ffb13d; box-shadow: 0 0 0 0 rgba(255,177,61,.6); animation: gxmBlink 2s infinite; }
-        @keyframes gxmBlink { 70% { box-shadow: 0 0 0 7px rgba(255,177,61,0); } 100% { box-shadow: 0 0 0 0 rgba(255,177,61,0); } }
         .gxm-other {
           grid-column: 1 / 3; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 16px 18px;
           border-radius: 18px; border: 1.5px dashed rgba(255,255,255,.22); color: rgba(226,234,255,.82);
@@ -48,12 +40,10 @@ export default function GitexModules() {
         .gxm-other em { font-style: normal; font-weight: 600; color: #fff; margin-right: 4px; }
         .gxm-other span { display: inline-flex; align-items: center; gap: 7px; }
         .gxm-other svg { width: 20px; height: 20px; color: #9dbcff; }
-        @media (prefers-reduced-motion: reduce) { .gxm-status::before { animation: none; } }
         @media (max-width: 980px) { .gxm-grid { grid-template-columns: 1fr; } }
         @media (max-width: 420px) {
           .gxm-tile { padding: 14px; border-radius: 18px; }
           .gxm-tile i { width: 40px; height: 40px; margin-bottom: 14px; }
-          .gxm-status { font-size: 10.5px; padding: 3px 8px; }
         }
       `}</style>
 
@@ -71,7 +61,6 @@ export default function GitexModules() {
                 <GitexIcon id={s.id as GitexIconId} />
               </i>
               <strong>{s.label}</strong>
-              <span className="gxm-status">In development</span>
             </div>
           ))}
           <div className="gxm-other">
