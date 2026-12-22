@@ -8,7 +8,8 @@ export function trackLeadSubmission(formType: LeadFormType, details?: Record<str
 
   sendGTMEvent({
     ...details,
-    event: "locator_lead_submitted",
+    // Career applications get their own event so GTM can track them apart from sales leads.
+    event: formType === "career" ? "locator_career_application" : "locator_lead_submitted",
     form_type: formType,
   });
 }
