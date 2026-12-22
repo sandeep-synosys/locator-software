@@ -95,9 +95,12 @@ function Rail({
   pages,
   index,
   onIndex,
+  viewAllTab,
   children,
 }: {
   title: string
+  /** Newsroom tab that View All opens (handled by NewsroomBoard). */
+  viewAllTab: 'social' | 'media'
   pages: number
   index: number
   onIndex: (index: number) => void
@@ -114,7 +117,13 @@ function Rail({
       <div className="nrx-head">
         <h2>{title}</h2>
 
-        <a href="#newsroom-feed">
+        <a
+          href={`#newsroom-${viewAllTab}`}
+          onClick={(e) => {
+            // Same hash twice fires no hashchange, so re-announce it.
+            if (window.location.hash === e.currentTarget.hash) window.dispatchEvent(new HashChangeEvent('hashchange'))
+          }}
+        >
           View All →
         </a>
       </div>
@@ -925,6 +934,7 @@ export default function NewsroomHighlights() {
           >
             <Rail
               title="Follow LOCATOR on Social Media"
+              viewAllTab="social"
               pages={pool.length}
               index={idx}
               onIndex={setSi}
@@ -1002,6 +1012,7 @@ export default function NewsroomHighlights() {
 
           <Rail
             title="LOCATOR in the Media"
+            viewAllTab="media"
             pages={MEDIA_PAGES.length}
             index={mi}
             onIndex={setMi}
