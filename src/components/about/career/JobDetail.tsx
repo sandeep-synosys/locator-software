@@ -2,6 +2,7 @@
 
 import PrivacyNotice from '@/components/common/PrivacyNotice'
 import TurnstileField from '@/components/common/TurnstileField'
+import { trackLeadSubmission } from '@/lib/analytics'
 import { useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -59,6 +60,7 @@ export default function JobDetail({ job }: { job: Job }) {
         return
       }
       setSent(true)
+      trackLeadSubmission('career', { job_slug: job.slug, job_title: job.title })
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch {
       setSubmitError('Unable to send your application. Please try again.')
