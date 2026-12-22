@@ -13,6 +13,8 @@ export type Job = {
   extraNotes?: string[],
   /** Single yes/no screening question shown on the application form. */
   screeningQuestion?: string
+  /** Shows the optional portfolio field (a link and/or a PDF) on the application form. */
+  portfolio?: boolean
 }
 
 export const JOBS: Job[] = [
@@ -133,6 +135,7 @@ export const JOBS: Job[] = [
       'Ideal Candidate: A creative thinker with a passion for technology, AI and digital storytelling, who demonstrates ownership, attention to detail and accountability.',
       'Interested candidates must apply with their CV and video portfolio/showreel.'
     ],
+    portfolio: true,
   },
 ]
 

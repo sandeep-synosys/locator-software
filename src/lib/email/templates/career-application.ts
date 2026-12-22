@@ -14,6 +14,8 @@ export type CareerApplicationData = {
   salary: string
   screeningQuestion?: string
   screeningAnswer?: string
+  /** Portfolio link and/or "PDF attached"; only for jobs that ask for one. */
+  portfolio?: string
 }
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, char => ({
@@ -34,6 +36,7 @@ export function careerApplicationTemplate(data: CareerApplicationData) {
       { label: 'Cover letter', value: data.coverLetter || '—' },
       { label: 'On-site availability', value: data.onsite },
       { label: 'Salary expectation', value: data.salary },
+      ...(data.portfolio ? [{ label: 'Portfolio', value: data.portfolio }] : []),
       ...(data.screeningQuestion
       ? [
           { label: 'Screening question', value: data.screeningQuestion },

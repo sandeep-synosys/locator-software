@@ -2,22 +2,14 @@
 
 import PrivacyNotice from '@/components/common/PrivacyNotice'
 import TurnstileField from '@/components/common/TurnstileField'
+import { trackLeadSubmission } from '@/lib/analytics'
 import { useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import type { Job } from './jobs-data'
+import { PHONE_RULES, defaultPhoneCode, getPhoneRule, normalizePhone, phoneLengthHint } from './phone-rules'
 
 const EASE = 'cubic-bezier(.22,.61,.36,1)'
-
-const COUNTRY_CODES = [
-  { code: '+971', label: 'UAE' },
-  { code: '+966', label: 'KSA' },
-  { code: '+965', label: 'Kuwait' },
-  { code: '+974', label: 'Qatar' },
-  { code: '+968', label: 'Oman' },
-  { code: '+973', label: 'Bahrain' },
-  { code: '+91', label: 'India' },
-]
 
 type Experience = { id: number; value: string }
 
@@ -27,8 +19,11 @@ export default function JobDetail({ job }: { job: Job }) {
   const [tab, setTab] = useState<'overview' | 'application'>('overview')
   const [sent, setSent] = useState(false)
   const [sending, setSending] = useState(false)
+  // The phone code starts on the job's country (+91 for India) and can still be changed.
+  const [phoneCode, setPhoneCode] = useState(() => defaultPhoneCode(job.country))
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [fileName, setFileName] = useState<string | null>(null)
+  const [portfolioFileName, setPortfolioFileName] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [experiences, setExperiences] = useState<Experience[]>([])
   const [screeningAnswer, setScreeningAnswer] = useState<'yes' | 'no' | null>(null)
@@ -44,10 +39,30 @@ export default function JobDetail({ job }: { job: Job }) {
     }
     const formData = new FormData(e.currentTarget)
     formData.set('jobSlug', job.slug)
+    const phone = formData.get('phone')
+    if (typeof phone !== 'string' || !normalizePhone(phoneCode, phone)) {
+      setSubmitError(phoneLengthHint(phoneCode))
+      return
+    }
     const resume = formData.get('resume')
     if (!(resume instanceof File) || !resume.size || resume.size > 5 * 1024 * 1024) {
       setSubmitError('Please choose a non-empty resume no larger than 5 MB.')
       return
+    }
+    if (job.portfolio) {
+      const link = String(formData.get('portfolioLink') ?? '').trim()
+      if (link && !/^https?:\/\/\S+\.\S+$/i.test(link)) {
+        setSubmitError('Please enter the portfolio link as a full web address, starting with https://')
+        return
+      }
+      const portfolioFile = formData.get('portfolioFile')
+      if (portfolioFile instanceof File && portfolioFile.size > 10 * 1024 * 1024) {
+        setSubmitError('Your portfolio PDF must be no larger than 10 MB. You can share a link instead.')
+        return
+      }
+    } else {
+      formData.delete('portfolioLink')
+      formData.delete('portfolioFile')
     }
     setSending(true)
     setSubmitError(null)
@@ -59,6 +74,7 @@ export default function JobDetail({ job }: { job: Job }) {
         return
       }
       setSent(true)
+      trackLeadSubmission('career', { job_slug: job.slug, job_title: job.title })
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch {
       setSubmitError('Unable to send your application. Please try again.')
@@ -364,10 +380,10 @@ export default function JobDetail({ job }: { job: Job }) {
                 <div className="jd-field full">
                   <label className="jd-label" htmlFor="jd-phone">Phone<b> *</b></label>
                   <div className="jd-phone-row">
-                    <select name="countryCode" className="jd-phone-code" defaultValue="+971" aria-label="Country code">
-                      {COUNTRY_CODES.map((c) => <option key={c.code} value={c.code}>{c.code}</option>)}
+                    <select name="countryCode" className="jd-phone-code" value={phoneCode} onChange={(e) => setPhoneCode(e.target.value)} aria-label="Country code">
+                      {PHONE_RULES.map((c) => <option key={c.code} value={c.code}>{c.code}</option>)}
                     </select>
-                    <input id="jd-phone" name="phone" className="jd-input" type="tel" required placeholder="5xx xxx xxx" />
+                    <input id="jd-phone" name="phone" className="jd-input" type="tel" inputMode="tel" autoComplete="tel-national" required placeholder={getPhoneRule(phoneCode)?.placeholder} />
                   </div>
                 </div>
                 <div className="jd-field full">
@@ -409,6 +425,21 @@ export default function JobDetail({ job }: { job: Job }) {
                   <input ref={resumeInputRef} id="jd-resume" name="resume" type="file" required accept=".pdf,.doc,.docx,.odt,.rtf" onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)} />
                 </label>
               </div>
+
+              {job.portfolio && (
+                <div className="jd-field full">
+                  <label className="jd-label" htmlFor="jd-portfolio-link">Portfolio / showreel <span className="jd-optional">(Optional)</span></label>
+                  <input id="jd-portfolio-link" name="portfolioLink" className="jd-input" type="url" inputMode="url" placeholder="https:// link to your portfolio, showreel or drive folder" />
+                  <label className="jd-dropzone" htmlFor="jd-portfolio-file">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 15V3M7 8l5-5 5 5" /><path d="M20 15v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4" />
+                    </svg>
+                    <span>{portfolioFileName ? <b>{portfolioFileName}</b> : <><b>Or attach a PDF</b> (up to 10 MB)</>}</span>
+                    <input id="jd-portfolio-file" name="portfolioFile" type="file" accept=".pdf,application/pdf" onChange={(e) => setPortfolioFileName(e.target.files?.[0]?.name ?? null)} />
+                  </label>
+                  <p className="jd-hint">Share a link, a PDF, or both.</p>
+                </div>
+              )}
 
               <div className="jd-section-row">
                 <h3 className="jd-section-h">Details</h3>
