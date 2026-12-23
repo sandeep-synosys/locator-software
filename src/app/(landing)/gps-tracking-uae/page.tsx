@@ -87,8 +87,8 @@ export default function GpsTrackingUaePage() {
                 </a>
               </div>
               <ul className="hero-points">
+                <li>Live real-time tracking</li>
                 <li>Setup within 48 hours</li>
-                <li>No long-term contract</li>
                 <li>We install at your site</li>
               </ul>
             </div>
