@@ -81,10 +81,10 @@ export default function GpsTrackingUaePage() {
                 emirates and installed at your site within 48 hours.
               </p>
               <div className="hero-actions">
-                <a className="btn btn-white" href="#demo-form">Get a Free Demo{ARROW}</a>
-                <a className="btn btn-ghost js-whatsapp" href={WHATSAPP_HREF} target="_blank" rel="noopener">
-                  Chat on WhatsApp
+                 <a className="btn btn-ghost js-whatsapp" href="/get-a-quote" target="_blank" rel="noopener">
+                  Get a Quote
                 </a>
+                <a className="btn btn-white" href="#demo-form">Get a Free Demo{ARROW}</a>
               </div>
               <ul className="hero-points">
                 <li>Live real-time tracking</li>
