@@ -117,7 +117,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     title: 'LOCATOR at GITEX GLOBAL 2026: Connecting Industry Needs with Intelligent Solutions',
     excerpt:
       'Explore LOCATOR’s transformation towards AI-powered IoT, intelligent telematics and industry-specific solutions at GITEX GLOBAL 2026 in Dubai.',
-    image: '/newsroom/events/locator-gitex-global-2026-industry-insights/locator-gitex-global-2026-exhibition-stand-v2.webp',
+    image: '/newsroom/events/locator-gitex-global-2026-industry-insights/locator-gitex-global-2026-exhibition-stand-v3.webp',
     alt: 'LOCATOR exhibition stand at GITEX GLOBAL 2026',
     date: 'Dec 16, 2026',
     href: GITEX_2026_INSIGHTS_HREF,
@@ -1131,7 +1131,7 @@ export const GALLERY_ITEMS: NewsItem[] = [
     excerpt:
       'Moments from LOCATOR’s stand H15-5 at GITEX GLOBAL 2026 in Dubai: live demos, conversations with fleet leaders and our team on the show floor.',
     // Same artwork and framing as the GITEX event card.
-    image: '/newsroom/locator-gitex-global-2026.webp',
+    image: '/newsroom/gallery/gitex-global-2026/locator-gitex-global-2026-gallery-cover.webp',
     alt: 'LOCATOR at GITEX GLOBAL 2026',
     fit: 'contain',
     imageAspect: '1536 / 1024',

@@ -31,7 +31,7 @@ export type InsightsImage = { src: string; alt: string; width: number; height: n
 
 export const INSIGHTS_IMAGES = {
   stand: {
-    src: `${INSIGHTS_ASSETS}/locator-gitex-global-2026-exhibition-stand-v2.webp`,
+    src: `${INSIGHTS_ASSETS}/locator-gitex-global-2026-exhibition-stand-v3.webp`,
     alt: 'LOCATOR exhibition stand at GITEX GLOBAL 2026',
     width: 1280,
     height: 960,

@@ -713,7 +713,7 @@ export default function NewsroomBoard() {
 
             {tab === 'gallery' && (
               <div className="nrb-section-head">
-                <h2>Photo galleries</h2>
+                <h2>Photo Galleries</h2>
               </div>
             )}
 
