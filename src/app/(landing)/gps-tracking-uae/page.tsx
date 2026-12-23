@@ -98,14 +98,27 @@ export default function GpsTrackingUaePage() {
             </div>
           </div>
 
+          {/* Dubai skyline on the road, as in the locator.ae home hero, with the reference's four vehicles (no animation). */}
           <div className="scene" aria-hidden="true">
-            <Image className="skyline" src="/home/hero/building.png" alt="" width={760} height={359} sizes="(max-width:700px) 100vw, 760px" priority />
-            <Image className="road" src="/home/road/road.png" alt="" width={1280} height={296} sizes="100vw" />
-            <Image className="veh v1" src="/home/road/car.png" alt="" width={128} height={72} sizes="70px" />
-            <Image className="veh v2" src="/home/road/track.png" alt="" width={192} height={108} sizes="110px" />
-            <Image className="veh v3" src="/home/road/van.png" alt="" width={128} height={72} sizes="72px" />
-            <Image className="veh v4" src="/home/road/bus.png" alt="" width={192} height={108} sizes="104px" />
-            <i className="gpin g1" /><i className="gpin g2" /><i className="gpin g3" /><i className="gpin g4" />
+            <Image
+              className="skyline"
+              src="/home/hero/building.png"
+              alt=""
+              width={3055}
+              height={1443}
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 72vw, min(1100px, 52vw)"
+              priority
+            />
+          </div>
+          <div className="road-band" aria-hidden="true">
+            <Image className="road" src="/home/road/road.png" alt="" fill sizes="100vw" />
+            <div className="veh v1"><i className="gpin" /><Image src="/home/road/car.png" alt="" width={140} height={79} sizes="70px" /></div>
+            <div className="veh v2"><i className="gpin" /><Image src="/home/road/track.png" alt="" width={220} height={124} sizes="110px" /></div>
+            <div className="veh v3"><i className="gpin" /><Image src="/home/road/van.png" alt="" width={144} height={81} sizes="72px" /></div>
+            <div className="veh v4"><i className="gpin" /><Image src="/home/road/bus.png" alt="" width={208} height={117} sizes="104px" /></div>
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+              <path d="M0,40 C180,80 360,0 540,40 C720,80 900,0 1080,40 C1260,80 1380,20 1440,40 L1440,80 L0,80 Z" fill="#f4f9ff" />
+            </svg>
           </div>
         </section>
 
