@@ -81,8 +81,8 @@ export default function GpsTrackingUaePage() {
                 emirates and installed at your site within 48 hours.
               </p>
               <div className="hero-actions">
-                <a className="btn btn-ghost js-quote-cta" href="#quote-form">Get a Free Quote</a>
-                <a className="btn btn-white" href="#demo-form">Get a Free Demo{ARROW}</a>
+                <a className="btn btn-white" href="#quote-form">Get a Free Quote</a>
+                <a className="btn btn-ghost js-quote-cta" href="#demo-form">Get a Free Demo{ARROW}</a>
               </div>
               <ul className="hero-points">
                 <li>Live real-time tracking</li>
