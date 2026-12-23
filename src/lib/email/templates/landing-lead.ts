@@ -5,12 +5,14 @@ import { baseLayout } from "./base-layout";
 
 export type LandingLeadData = {
   page: string; // landing page id, e.g. "gps-tracking-uae"
+  request: string; // which form was sent: "Free quote" or "Free demo"
   sourceLabel: string; // e.g. "google / cpc"
   name: string;
   phone: string;
   email: string;
   company?: string;
   vehicles?: string;
+  message?: string;
   attribution: Record<string, string>;
 };
 
@@ -49,11 +51,13 @@ export function landingLeadTemplate(data: LandingLeadData) {
     heading: "New Ad Campaign Lead",
     subheading: escapeHtml(`From locator.ae/${data.page} · ${data.sourceLabel}`),
     rows: [
+      row("Request", data.request),
       row("Name", data.name),
       row("Phone / WhatsApp", data.phone),
       row("Email", data.email),
       row("Company", data.company),
       row("Number of Vehicles", data.vehicles),
+      ...(data.message ? [row("Message", data.message)] : []),
       row("Landing Page", `/${data.page}`),
       ...ATTRIBUTION_LABELS.filter(([key]) => data.attribution[key]).map(([key, label]) =>
         row(label, data.attribution[key])

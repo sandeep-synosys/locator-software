@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import LeadForm from "@/components/landing/gps-tracking-uae/LeadForm";
+import LeadFormTabs from "@/components/landing/gps-tracking-uae/LeadFormTabs";
 import FleetVisual from "@/components/landing/gps-tracking-uae/FleetVisual";
 import LiveDemoLoader from "@/components/landing/gps-tracking-uae/LiveDemoLoader";
 import ClickTracking from "@/components/landing/gps-tracking-uae/ClickTracking";
@@ -81,9 +81,7 @@ export default function GpsTrackingUaePage() {
                 emirates and installed at your site within 48 hours.
               </p>
               <div className="hero-actions">
-                 <a className="btn btn-ghost js-whatsapp" href="/get-a-quote" target="_blank" rel="noopener">
-                  Get a Quote
-                </a>
+                <a className="btn btn-ghost js-quote-cta" href="#quote-form">Get a Free Quote</a>
                 <a className="btn btn-white" href="#demo-form">Get a Free Demo{ARROW}</a>
               </div>
               <ul className="hero-points">
@@ -94,7 +92,9 @@ export default function GpsTrackingUaePage() {
             </div>
 
             <div className="form-card" id="demo-form">
-              <LeadForm />
+              {/* Second scroll target, so #quote-form links land on this card too. */}
+              <span id="quote-form" aria-hidden="true" />
+              <LeadFormTabs />
             </div>
           </div>
 
@@ -192,7 +192,7 @@ export default function GpsTrackingUaePage() {
             <div dangerouslySetInnerHTML={{ __html: LIVE_DEMO_MARKUP }} />
             <div className="lv-foot">
               <p><b>Like what you see?</b> Get this for your own fleet, installed within 48 hours.</p>
-              <Link prefetch={false} className="btn js-demo-cta js-quote-cta" href="/get-a-quote">See This With My Fleet{ARROW}</Link>
+              <a className="btn js-demo-cta js-quote-cta" href="#quote-form">See This With My Fleet{ARROW}</a>
             </div>
             <p className="lv-disc">
               Interactive demo with sample vehicles and data. The real LOCATOR platform includes many more reports and features.
@@ -216,7 +216,7 @@ export default function GpsTrackingUaePage() {
                 <div className="feat"><div className="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M14 7h7v7" /></svg></div><div><h4>Daily Route History</h4><p>Trip logs, stops and route timelines.</p></div></div>
                 <div className="feat"><div className="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z" /></svg></div><div><h4>Service Reminders</h4><p>Oil, tyres and service schedules.</p></div></div>
               </div>
-              <Link prefetch={false} className="btn js-quote-cta" href="/get-a-quote">See LOCATOR in Action{ARROW}</Link>
+              <a className="btn js-quote-cta" href="#quote-form">See LOCATOR in Action{ARROW}</a>
             </div>
             <FleetVisual />
           </div>
@@ -243,7 +243,7 @@ export default function GpsTrackingUaePage() {
                 <li>AI alerts for drowsiness, phone use and distraction</li>
                 <li>Video proof for accidents, insurance claims and disputes</li>
               </ul>
-              <Link prefetch={false} className="btn js-quote-cta" href="/get-a-quote">Ask About Video Telematics{ARROW}</Link>
+              <a className="btn js-quote-cta" href="#quote-form">Ask About Video Telematics{ARROW}</a>
             </div>
           </div>
         </section>

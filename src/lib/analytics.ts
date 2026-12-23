@@ -22,6 +22,7 @@ export function trackLeadSubmission(formType: LeadFormType, details?: Record<str
 // through GTM's User-Provided Data variable. It is only pushed with this event.
 export function trackAdLead(details: {
   landingPage: string;
+  leadType: "quote" | "demo";
   email: string;
   phone: string;
   utmSource?: string;
@@ -33,6 +34,7 @@ export function trackAdLead(details: {
     event: "locator_ad_lead",
     form_type: "ad_landing",
     landing_page_id: details.landingPage,
+    lead_type: details.leadType,
     utm_source: details.utmSource || "",
     utm_medium: details.utmMedium || "",
     utm_campaign: details.utmCampaign || "",

@@ -52,8 +52,8 @@
     .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .field{min-width:0}.field.full{grid-column:1/-1}
     .form-card label{display:block;font-size:12px;font-weight:500;color:#3b4a5c;margin-bottom:5px}
-    .form-card input,.form-card select{width:100%;border:1px solid #dbe3ee;border-radius:8px;padding:11px 12px;font:400 14px var(--font-poppins),sans-serif;color:var(--ink);background:#fbfcfe;outline:none;transition:.15s}
-    .form-card input:focus,.form-card select:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(19,96,238,.12)}
+    .form-card input,.form-card select,.form-card textarea{width:100%;border:1px solid #dbe3ee;border-radius:8px;padding:11px 12px;font:400 14px var(--font-poppins),sans-serif;color:var(--ink);background:#fbfcfe;outline:none;transition:.15s}
+    .form-card input:focus,.form-card select:focus,.form-card textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(19,96,238,.12)}
     .form-submit{width:100%;margin-top:16px;padding:15px}
     .form-note{font-size:11px;color:#8a93a2;margin:10px 0 0;text-align:center}
 
@@ -537,7 +537,14 @@
     }
   
     /* ===== Additions for the locator.ae version ===== */
-    #demo-form{scroll-margin-top:16px}
+    #demo-form,#quote-form{scroll-margin-top:16px}
+    #quote-form{position:absolute;top:0;left:0}
+    .form-card textarea{display:block;resize:vertical;min-height:74px;line-height:1.5}
+    .form-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:22px;border-radius:12px;background:#edf2fb}
+    .form-tabs button{border:0;border-radius:9px;background:transparent;color:var(--muted);padding:11px 8px;font:600 13px/1.4 var(--font-poppins),sans-serif;cursor:pointer;transition:.2s}
+    .form-tabs button:hover{color:var(--blue)}
+    .form-tabs button[aria-selected=true]{background:#fff;color:var(--blue);box-shadow:0 4px 12px rgba(11,29,53,.1)}
+    .form-tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
     .btn:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
     .form-error{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#fdecec;color:#b42318;font-size:13px;line-height:1.45}
     .form-done{text-align:center;padding:12px 4px 4px}

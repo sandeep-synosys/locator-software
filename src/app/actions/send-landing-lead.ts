@@ -33,7 +33,7 @@ export type LandingLeadState = {
   success: boolean;
   error?: string;
   // What the visitor typed, returned with an error so the form can show it again.
-  values?: { name: string; phone: string; email: string; company: string; fleet_size: string };
+  values?: { name: string; phone: string; email: string; company: string; fleet_size: string; message: string };
 };
 
 const validEmail = (value: string) =>
@@ -55,21 +55,28 @@ export async function sendLandingLead(
   _prevState: LandingLeadState,
   formData: FormData
 ): Promise<LandingLeadState> {
+  // Quote form: email is optional and there is a message. Demo form: email is required.
+  const isQuote = formData.get("lead_type") === "quote";
   const page = clean(formData.get("landing_page_id"), 60);
   const name = clean(formData.get("name"), 151);
   const phone = clean(formData.get("phone"), 41);
   const email = clean(formData.get("email"), 255);
   const company = clean(formData.get("company"), 251);
   const vehicles = clean(formData.get("fleet_size"), 20);
+  const message = isQuote ? clean(formData.get("message"), 2000) : "";
 
-  const values = { name, phone, email, company, fleet_size: vehicles };
+  const values = { name, phone, email, company, fleet_size: vehicles, message };
   const fail = (error: string): LandingLeadState => ({ success: false, error, values });
 
   if (!LANDING_PAGES.includes(page)) {
     return fail("Something went wrong. Please refresh the page and try again.");
   }
-  if (!name || !phone || !email) {
-    return fail("Please enter your name, phone number and work email.");
+  if (!name || !phone || (!isQuote && !email)) {
+    return fail(
+      isQuote
+        ? "Please enter your name and phone number."
+        : "Please enter your name, phone number and work email."
+    );
   }
   if (name.length > 150 || company.length > 250) {
     return fail("Some details are too long. Please shorten them and try again.");
@@ -78,7 +85,7 @@ export async function sendLandingLead(
   if (phone.length > 40 || !/^[+\d\s().-]+$/.test(phone) || phoneDigits.length < 7 || phoneDigits.length > 15) {
     return fail("Please enter a valid phone number.");
   }
-  if (!validEmail(email)) {
+  if (email && !validEmail(email)) {
     return fail("Please enter a valid email address.");
   }
   if (vehicles && !FLEET_SIZES.includes(vehicles)) {
@@ -104,17 +111,19 @@ export async function sendLandingLead(
   try {
     await sendMail({
       to: recipient,
-      replyTo: email,
+      replyTo: email || undefined,
       fromName: "Ad Campaign Leads",
-      subject: `Ad Lead (${campaign ? `${source} / ${campaign}` : source}) — ${name}`,
+      subject: `${isQuote ? "Ad Quote Request" : "Ad Lead"} (${campaign ? `${source} / ${campaign}` : source}) — ${name}`,
       html: landingLeadTemplate({
         page,
+        request: isQuote ? "Free quote" : "Free demo",
         sourceLabel: source,
         name,
         phone,
         email,
         company,
         vehicles,
+        message,
         attribution,
       }),
     });

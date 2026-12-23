@@ -76,6 +76,16 @@ function loadTurnstile(): Promise<TurnstileApi> {
   return loading;
 }
 
+/** Width the widget will have. Inside a hidden tab the container measures 0, so
+ *  use the content width of the nearest visible ancestor instead. */
+function availableWidth(element: HTMLElement): number {
+  let node: HTMLElement | null = element;
+  while (node && node.getBoundingClientRect().width === 0) node = node.parentElement;
+  if (!node || node === element) return element.getBoundingClientRect().width;
+  const style = getComputedStyle(node);
+  return node.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+}
+
 export default function TurnstileField({
   action,
   onTokenChange,
@@ -137,7 +147,7 @@ export default function TurnstileField({
           // while compact fits narrower cards. Resizing must not recreate an
           // active widget or discard a visitor's successful verification.
           const size =
-            container.current.getBoundingClientRect().width >= 300
+            availableWidth(container.current) >= 300
               ? "flexible"
               : "compact";
           container.current.style.minHeight =
