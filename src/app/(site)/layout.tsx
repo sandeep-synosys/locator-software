@@ -4,7 +4,7 @@ import "./globals.css";
 import { siteConfig } from "@/config/site";
 import ScrollRestoration from "@/components/ScrollRestoration";
 import ContactDock from "@/components/common/ContactDock";
-import StyledJsxRegistry from "./StyledJsxRegistry";
+import StyledJsxRegistry from "../StyledJsxRegistry";
 import Script from "next/script";
 import { GoogleTagManager } from '@next/third-parties/google';
 
@@ -29,7 +29,7 @@ const GTM_ID = "GTM-W99N62T";
 //
 // `next/font/google` downloads these at BUILD time, so any machine that cannot
 // reach fonts.googleapis.com — a corporate proxy, a VPN, an offline CI runner —
-// fails the build outright rather than degrading. The files in ./fonts are the
+// fails the build outright rather than degrading. The files in src/app/fonts are the
 // exact same latin-subset woff2 files Google serves for these families and
 // weights, so nothing about the rendered type changes; next/font/google was
 // already self-hosting these same bytes into the bundle. The only difference is
@@ -42,11 +42,11 @@ const poppins = localFont({
   variable: "--font-poppins",
   display: "swap",
   src: [
-    { path: "./fonts/Poppins-300.woff2", weight: "300", style: "normal" },
-    { path: "./fonts/Poppins-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/Poppins-500.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/Poppins-600.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/Poppins-700.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/Poppins-300.woff2", weight: "300", style: "normal" },
+    { path: "../fonts/Poppins-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/Poppins-500.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/Poppins-600.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/Poppins-700.woff2", weight: "700", style: "normal" },
   ],
 });
 
@@ -61,7 +61,7 @@ const inter = localFont({
     // it either way, so nothing that already asks for 400-600 changes. If the
     // file's wght axis genuinely stops short of 700 the browser clamps and we
     // get 600 back, which is the previous behaviour rather than a regression.
-    { path: "./fonts/Inter-Variable.woff2", weight: "400 700", style: "normal" },
+    { path: "../fonts/Inter-Variable.woff2", weight: "400 700", style: "normal" },
   ],
 });
 

@@ -52,6 +52,11 @@ const nextConfig: NextConfig = {
     // The way to make this strictly cheaper is to stop shipping one 4000-line
     // globals.css to every route, not to turn this flag back off.
     inlineCss: true,
+
+    // The site has two root layouts, src/app/(site) and src/app/(landing) (ad
+    // landing pages). Unknown URLs then need app/global-not-found.tsx, which
+    // this flag turns on; without it they get Next's plain default 404.
+    globalNotFound: true,
   },
 
   // Environment variables that should be available on the client
