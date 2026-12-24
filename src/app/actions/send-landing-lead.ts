@@ -12,8 +12,6 @@ const DEFAULT_RECIPIENT = "info@locator.ae";
 // Landing pages that may send leads. Add a page id here with each new campaign page.
 const LANDING_PAGES = ["gps-tracking-uae"];
 
-const FLEET_SIZES = ["1–10", "11–25", "26–50", "51–100", "101–250", "250+"];
-
 // Attribution fields and the longest value kept for each.
 const ATTRIBUTION_LIMITS: Record<string, number> = {
   utm_source: 200,
@@ -88,8 +86,9 @@ export async function sendLandingLead(
   if (email && !validEmail(email)) {
     return fail("Please enter a valid email address.");
   }
-  if (vehicles && !FLEET_SIZES.includes(vehicles)) {
-    return fail("Please choose the number of vehicles from the list.");
+  // Optional. A whole number of vehicles, as typed in the form's number field.
+  if (vehicles && (!/^\d{1,6}$/.test(vehicles) || Number(vehicles) < 1 || Number(vehicles) > 100000)) {
+    return fail("Please enter the number of vehicles as a whole number.");
   }
 
   const verification = await verifyTurnstile(formData, "ad_landing");

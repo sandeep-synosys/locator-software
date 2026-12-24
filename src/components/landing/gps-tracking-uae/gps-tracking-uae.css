@@ -31,6 +31,8 @@
     .logo{height:36px;width:auto}
     .top-right{display:flex;align-items:center;gap:20px;color:#fff;font-weight:600;font-size:14px}
     .top-right .btn{padding:11px 20px;font-size:14px}
+    .top-right .tp{display:inline-flex;align-items:center;gap:6px}
+    .tp-flag{display:none;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.4)}
 
     /* HERO (sky + Dubai skyline + road, like locator.ae) */
     .hero{position:relative;overflow:hidden;padding:110px 0 0;background:radial-gradient(34% 28% at 96% 6%,rgba(109,153,228,.7) 0%,rgba(109,153,228,.35) 40%,rgba(109,153,228,0) 90%),var(--sky)}
@@ -500,9 +502,12 @@
     @media(max-width:640px){
       .wrap{width:calc(100% - 32px)}
       .topbar{padding:12px 0}.logo{height:28px}
-      .top-right .tp{display:none}
+      /* Phone number with the UAE flag, directly under the button. */
+      .top-right{flex-direction:column;align-items:flex-end;gap:6px}
+      .top-right .tp{order:2;font-size:12.5px}
+      .tp-flag{display:block}
       .top-right .btn{padding:9px 14px;font-size:13px}
-      .hero{padding:80px 0 0}
+      .hero{padding:100px 0 0}
       .hero h1{font-size:31px}
       .hero .lead{font-size:15px}
       .hero-actions .btn{flex:1;padding:13px 10px;font-size:14px}

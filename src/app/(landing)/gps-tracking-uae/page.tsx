@@ -22,7 +22,7 @@ const TestimonialCarousel = dynamic(() => import("@/components/TestimonialCarous
 
 const TITLE = "GPS Tracking & Fleet Management in UAE | LOCATOR";
 const DESCRIPTION =
-  "GPS tracking and fleet management for UAE businesses. Live tracking, idle and after-hours alerts, route history and service reminders. Setup within 48 hours. Book a free demo.";
+  "GPS tracking and fleet management for UAE businesses. Live tracking, idle and after-hours alerts, route history and service reminders. Setup within 24 hours. Book a free demo.";
 
 // Paid-ads landing page (Google Ads, Meta Ads). noindex comes from the landing
 // layout; the page is also left out of sitemap.ts on purpose.
@@ -61,7 +61,11 @@ export default function GpsTrackingUaePage() {
             <Image className="logo" src="/brand/logo-white-worldmark.png" alt="LOCATOR" width={123} height={36} priority />
           </Link>
           <div className="top-right">
-            <a className="tp js-call" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+            {/* The flag only shows on mobile, where the number sits under the button. */}
+            <a className="tp js-call" href={PHONE_HREF}>
+              <Image className="tp-flag" src="/flags/uae.svg" alt="" width={16} height={16} />
+              {PHONE_DISPLAY}
+            </a>
             <a className="btn btn-white pill" href="#demo-form">Book a Free Demo</a>
           </div>
         </div>
@@ -78,7 +82,7 @@ export default function GpsTrackingUaePage() {
               </h1>
               <p className="lead">
                 See every vehicle live, cut idle fuel waste and get alerts for after-hours movement. Live across all 7
-                emirates and installed at your site within 48 hours.
+                emirates and installed at your site within 24 hours.
               </p>
               <div className="hero-actions">
                 <a className="btn btn-white" href="#quote-form">Get a Free Quote</a>
@@ -86,7 +90,7 @@ export default function GpsTrackingUaePage() {
               </div>
               <ul className="hero-points">
                 <li>Live real-time tracking</li>
-                <li>Setup within 48 hours</li>
+                <li>Setup within 24 hours</li>
                 <li>We install at your site</li>
               </ul>
             </div>
@@ -191,7 +195,7 @@ export default function GpsTrackingUaePage() {
             </div>
             <div dangerouslySetInnerHTML={{ __html: LIVE_DEMO_MARKUP }} />
             <div className="lv-foot">
-              <p><b>Like what you see?</b> Get this for your own fleet, installed within 48 hours.</p>
+              <p><b>Like what you see?</b> Get this for your own fleet, installed within 24 hours.</p>
               <a className="btn js-demo-cta js-quote-cta" href="#quote-form">See This With My Fleet{ARROW}</a>
             </div>
             <p className="lv-disc">
@@ -253,13 +257,13 @@ export default function GpsTrackingUaePage() {
           <div className="wrap">
             <div className="head">
               <span className="eyebrow">How it works</span>
-              <h2>Tracking live in <span className="b">48 hours</span></h2>
+              <h2>Tracking live in <span className="b">24 hours</span></h2>
               <p>We do the work. You don&apos;t need to bring vehicles to us.</p>
             </div>
             <div className="grid4">
               <article className="card step"><div className="num">1</div><h3>Tell us about your fleet</h3><p>Fill the form or WhatsApp us with your vehicle count.</p></article>
               <article className="card step"><div className="num">2</div><h3>Free live demo</h3><p>See exactly how LOCATOR works for your business.</p></article>
-              <article className="card step"><div className="num">3</div><h3>We install at your site</h3><p>30–60 minutes per vehicle. 10 vehicles in one day.</p></article>
+              <article className="card step"><div className="num">3</div><h3>We install at your site</h3><p>30–60 minutes per vehicle. 50 vehicles in one day.</p></article>
               <article className="card step"><div className="num">4</div><h3>Track &amp; save</h3><p>Free on-site training for admins and drivers.</p></article>
             </div>
           </div>
@@ -294,7 +298,7 @@ export default function GpsTrackingUaePage() {
               <h2>Questions? We&apos;ve got answers.</h2>
             </div>
             <div className="faq">
-              <details><summary>How long does installation take?</summary><p>A standard installation takes 30–60 minutes per vehicle. Our certified team can complete a fleet of 10 vehicles in a single working day.</p></details>
+              <details><summary>How long does installation take?</summary><p>A standard installation takes 30–60 minutes per vehicle. Our certified team can complete a fleet of 50 vehicles in a single working day.</p></details>
               <details><summary>Do I need to bring my vehicles to your office?</summary><p>No. We come to you, install the devices on your fleet and set up the platform on-location.</p></details>
               <details><summary>What can you track?</summary><p>Any motorized vehicle or asset: cars, vans, trucks, buses, motorcycles, forklifts, generators, bulldozers, cranes, boats, yachts and heavy machinery.</p></details>
               <details><summary>Is there a long-term contract?</summary><p>No long-term lock-in. We offer flexible monthly plans and annual subscriptions, with no cancellation penalties.</p></details>
@@ -311,7 +315,7 @@ export default function GpsTrackingUaePage() {
               <Image className="skyline" src="/home/hero/building.png" alt="" aria-hidden="true" width={640} height={302} sizes="420px" />
               <div>
                 <h2>Ready to take <strong>control of your fleet?</strong></h2>
-                <p>Free demo. No contract. Most clients are tracking live within 48 hours.</p>
+                <p>Free demo. No contract. Most clients are tracking live within 24 hours.</p>
               </div>
               <div className="cta-actions">
                 <a className="btn btn-white" href="#demo-form">Request Free Demo{ARROW}</a>

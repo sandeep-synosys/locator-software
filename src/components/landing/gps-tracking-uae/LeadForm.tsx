@@ -7,7 +7,6 @@ import { trackAdLead } from "@/lib/analytics";
 import { ATTRIBUTION_KEYS, captureAttribution, type Attribution } from "./attribution";
 import { LANDING_PAGE_ID, WHATSAPP_HREF } from "./contact";
 
-const FLEET_SIZES = ["1–10", "11–25", "26–50", "51–100", "101–250", "250+"];
 const initialState: LandingLeadState = { success: false };
 
 export type LeadType = "quote" | "demo";
@@ -45,8 +44,7 @@ export default function LeadForm({ type }: { type: LeadType }) {
   const submitted = useRef({ email: "", phone: "" });
   const tracked = useRef<LandingLeadState | null>(null);
   // React resets a form after its action runs. After an error the form is
-  // remounted with the visitor's entries as defaults (the select included,
-  // which keeps its first default otherwise).
+  // remounted with the visitor's entries as defaults.
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (state.error) setAttempt((n) => n + 1);
@@ -134,12 +132,17 @@ export default function LeadForm({ type }: { type: LeadType }) {
           </div>
           <div className="field">
             <label htmlFor={id("fleet_size")}>Number of vehicles</label>
-            <select id={id("fleet_size")} name="fleet_size" defaultValue={v?.fleet_size ?? ""}>
-              <option value="">Select</option>
-              {FLEET_SIZES.map((size) => (
-                <option key={size} value={size}>{size}</option>
-              ))}
-            </select>
+            <input
+              id={id("fleet_size")}
+              name="fleet_size"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={100000}
+              step={1}
+              defaultValue={v?.fleet_size}
+              placeholder="e.g. 25"
+            />
           </div>
           <div className="field full">
             <label htmlFor={id("email")}>{isQuote ? "Work email" : "Work email *"}</label>
@@ -163,7 +166,7 @@ export default function LeadForm({ type }: { type: LeadType }) {
                 rows={3}
                 defaultValue={v?.message}
                 maxLength={2000}
-                placeholder="Anything specific we should know? e.g. fuel sensors, cameras, temperature"
+                placeholder="Your message here.."
               />
             </div>
           )}
