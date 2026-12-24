@@ -6,7 +6,8 @@ export type TurnstileAction =
   | "demo"
   | "gitex_demo"
   | "quick_contact"
-  | "career_application";
+  | "career_application"
+  | "ad_landing";
 
 type Verification = { success: true } | { success: false; error: string };
 const unavailable =

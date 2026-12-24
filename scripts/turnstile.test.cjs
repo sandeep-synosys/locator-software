@@ -89,7 +89,7 @@ function form(token = 'valid-fixture-token') {
   const data = new FormData();
   for (const [name, value] of Object.entries({ name: 'Test Enquiry', email: 'person@example.invalid',
     phone: '+971000000000', message: 'Mock delivery only', topic: 'Sales & pricing',
-    date: '2026-10-20', time: '10:00', consent: 'on' })) data.set(name, value);
+    date: '2026-10-20', time: '10:00', consent: 'on', landing_page_id: 'gps-tracking-uae' })) data.set(name, value);
   if (token !== null) data.set('cf-turnstile-response', token);
   return data;
 }
@@ -166,6 +166,7 @@ test('each delivery entry point denies invalid verification and sends only after
     ['src/app/actions/send-demo-email.ts', 'sendDemoEmail', 'demo-request', 'demoRequestTemplate', 'demo'],
     ['src/app/actions/send-gitex-demo-email.ts', 'sendGitexDemoEmail', 'demo-request', 'demoRequestTemplate', 'gitex_demo'],
     ['src/app/actions/send-quick-contact.ts', 'sendQuickContact', 'quick-message', 'quickMessageTemplate', 'quick_contact'],
+    ['src/app/actions/send-landing-lead.ts', 'sendLandingLead', 'landing-lead', 'landingLeadTemplate', 'ad_landing'],
     ['src/app/api/contact/route.ts', 'POST', 'contact-message', 'contactMessageTemplate', 'contact'],
     ['src/app/api/career-application/route.ts', 'POST', 'career-application', 'careerApplicationTemplate', 'career_application'],
   ];
@@ -207,6 +208,7 @@ test('Cloudflare outage blocks every mail entry point', async () => {
     ['send-demo-email', 'sendDemoEmail', 'demo-request', 'demoRequestTemplate'],
     ['send-gitex-demo-email', 'sendGitexDemoEmail', 'demo-request', 'demoRequestTemplate'],
     ['send-quick-contact', 'sendQuickContact', 'quick-message', 'quickMessageTemplate'],
+    ['send-landing-lead', 'sendLandingLead', 'landing-lead', 'landingLeadTemplate'],
   ]) {
     const handler = load(`src/app/actions/${file}.ts`, { ...mocks,
       [`@/lib/email/templates/${template}`]: { [templateFn]: () => '<p>Mock</p>' } }, { process: api.process });
