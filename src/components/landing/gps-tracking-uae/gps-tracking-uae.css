@@ -32,7 +32,7 @@
     .top-right{display:flex;align-items:center;gap:20px;color:#fff;font-weight:600;font-size:14px}
     .top-right .btn{padding:11px 20px;font-size:14px}
     .top-right .tp{display:inline-flex;align-items:center;gap:6px}
-    .tp-flag{display:none;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.4)}
+    .tp-flag{display:block;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.4)}
 
     /* HERO (sky + Dubai skyline + road, like locator.ae) */
     .hero{position:relative;overflow:hidden;padding:110px 0 0;background:radial-gradient(34% 28% at 96% 6%,rgba(109,153,228,.7) 0%,rgba(109,153,228,.35) 40%,rgba(109,153,228,0) 90%),var(--sky)}
