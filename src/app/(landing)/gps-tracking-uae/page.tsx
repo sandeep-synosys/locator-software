@@ -263,7 +263,7 @@ export default function GpsTrackingUaePage() {
             <div className="grid4">
               <article className="card step"><div className="num">1</div><h3>Tell us about your fleet</h3><p>Fill the form or WhatsApp us with your vehicle count.</p></article>
               <article className="card step"><div className="num">2</div><h3>Free live demo</h3><p>See exactly how LOCATOR works for your business.</p></article>
-              <article className="card step"><div className="num">3</div><h3>We install at your site</h3><p>30–60 minutes per vehicle. 50 vehicles in one day.</p></article>
+              <article className="card step"><div className="num">3</div><h3>We install at your site</h3><p>30–60 minutes per vehicle. with certified installation and minimal downtime.</p></article>
               <article className="card step"><div className="num">4</div><h3>Track &amp; save</h3><p>Free on-site training for admins and drivers.</p></article>
             </div>
           </div>
@@ -298,7 +298,7 @@ export default function GpsTrackingUaePage() {
               <h2>Questions? We&apos;ve got answers.</h2>
             </div>
             <div className="faq">
-              <details><summary>How long does installation take?</summary><p>A standard installation takes 30–60 minutes per vehicle. Our certified team can complete a fleet of 50 vehicles in a single working day.</p></details>
+              <details><summary>How long does installation take?</summary><p>A standard installation takes 30–60 minutes per vehicle. Our certified team ensures a smooth, efficient installation process with minimal disruption to your operations.</p></details>
               <details><summary>Do I need to bring my vehicles to your office?</summary><p>No. We come to you, install the devices on your fleet and set up the platform on-location.</p></details>
               <details><summary>What can you track?</summary><p>Any motorized vehicle or asset: cars, vans, trucks, buses, motorcycles, forklifts, generators, bulldozers, cranes, boats, yachts and heavy machinery.</p></details>
               <details><summary>Is there a long-term contract?</summary><p>No long-term lock-in. We offer flexible monthly plans and annual subscriptions, with no cancellation penalties.</p></details>
