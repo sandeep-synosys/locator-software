@@ -107,6 +107,7 @@ export const GITEX_2026_INSIGHTS_HREF = `${EVENTS_BASE}/locator-gitex-global-202
 /** Photo galleries. There is no gallery index page yet, only one page per gallery. */
 export const GALLERY_BASE = '/about/newsroom/gallery'
 export const GITEX_2026_GALLERY_HREF = `${GALLERY_BASE}/gitex-global-2026`
+export const DUBAI_RUN_2026_GALLERY_HREF = `${GALLERY_BASE}/dubai-run-2026`
 
 export const NEWS_ITEMS: NewsItem[] = [
   // Newest event article, so it leads the Events tab and the events page.
@@ -1137,6 +1138,19 @@ export const GALLERY_ITEMS: NewsItem[] = [
     imageAspect: '1536 / 1024',
     date: 'Dec 14, 2026',
     href: GITEX_2026_GALLERY_HREF,
+    cta: 'View Gallery →',
+  },
+  {
+    id: 'dubai-run-2026-gallery',
+    category: 'gallery',
+    tag: 'Gallery',
+    title: 'Dubai Run 2026',
+    excerpt:
+      'Team LOCATOR joined thousands of runners on Sheikh Zayed Road for Dubai Run 2026, sharing a morning filled with energy, fitness and team spirit.',
+    image: '/newsroom/gallery/locator-dubai-run-2026/locator-dubai-run-2026-team-group-photo-green-smoke.webp',
+    alt: 'Team LOCATOR at Dubai Run 2026 on Sheikh Zayed Road, with green and blue colour smoke behind them',
+    date: 'Nov 22, 2026',
+    href: DUBAI_RUN_2026_GALLERY_HREF,
     cta: 'View Gallery →',
   },
 ]
