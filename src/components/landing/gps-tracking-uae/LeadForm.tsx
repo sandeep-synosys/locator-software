@@ -12,6 +12,7 @@ const initialState: LandingLeadState = { success: false };
 export type LeadType = "quote" | "demo";
 
 // idPrefix keeps field ids unique, as both forms are on the page at once.
+// The pop-up's copies add a `scope` prefix on top, for the same reason.
 const COPY = {
   quote: {
     formId: "quote-lead-form",
@@ -33,10 +34,10 @@ const COPY = {
   },
 } as const;
 
-export default function LeadForm({ type }: { type: LeadType }) {
+export default function LeadForm({ type, scope = "" }: { type: LeadType; scope?: string }) {
   const copy = COPY[type];
   const isQuote = type === "quote";
-  const id = (field: string) => copy.idPrefix + field;
+  const id = (field: string) => scope + copy.idPrefix + field;
   const [state, formAction, isPending] = useActionState(sendLandingLead, initialState);
   const [attribution, setAttribution] = useState<Attribution | null>(null);
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -93,7 +94,7 @@ export default function LeadForm({ type }: { type: LeadType }) {
       <h2>{copy.title}</h2>
       <p className="sub">{copy.sub}</p>
       <form
-        id={copy.formId}
+        id={scope + copy.formId}
         key={attempt}
         action={formAction}
         onSubmit={(e) => {

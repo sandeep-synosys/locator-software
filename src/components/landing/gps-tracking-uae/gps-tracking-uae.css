@@ -597,3 +597,18 @@
        site-wide tokens it reads from globals.css, which this page does not load. */
     .lp-tc{--w-mid:max(1280px,min(80vw,1840px));--t-display:clamp(28px,3.05vw,62px);--t-lead:clamp(14px,1.15vw,24px);--t-body:clamp(13px,.98vw,20px);--s-section-y:clamp(56px,7vw,150px);--s-grid-gap:clamp(18px,2.1vw,40px);--s-card-y:clamp(24px,2.4vw,46px);--s-card-x:clamp(22px,2.1vw,42px);--i-avatar:clamp(44px,3.6vw,72px);--i-control:clamp(40px,3vw,60px)}
     .lp-tc button{font:inherit}
+
+    /* Quote / demo form pop-up (LeadFormModal), for buttons below the hero. */
+    html.lp-modal-open{overflow:hidden}
+    .lead-modal{width:min(560px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:18px;background:transparent;overflow:auto;overscroll-behavior:contain}
+    .lead-modal::backdrop{background:rgba(11,29,53,.6);backdrop-filter:blur(2px)}
+    .lead-modal[open]{animation:lpModalIn .2s ease-out}
+    @keyframes lpModalIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .lead-modal .form-card{box-shadow:0 30px 80px rgba(11,29,53,.35)}
+    .lead-modal .form-tabs{margin-right:40px}
+    .lead-modal-x{position:absolute;top:18px;right:16px;width:36px;height:36px;border:0;border-radius:50%;background:#edf2fb;color:var(--navy);display:grid;place-items:center;cursor:pointer;transition:.15s}
+    .lead-modal-x:hover{background:#dde6f6}
+    .lead-modal-x:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+    .lead-modal-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+    @media(max-width:640px){.lead-modal-x{top:14px;right:12px}}
+    @media(prefers-reduced-motion:reduce){.lead-modal[open]{animation:none}}
