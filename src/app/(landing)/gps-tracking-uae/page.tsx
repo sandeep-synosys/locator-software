@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import LeadFormTabs from "@/components/landing/gps-tracking-uae/LeadFormTabs";
+import LeadFormModal from "@/components/landing/gps-tracking-uae/LeadFormModal";
 import FleetVisual from "@/components/landing/gps-tracking-uae/FleetVisual";
 import LiveDemoLoader from "@/components/landing/gps-tracking-uae/LiveDemoLoader";
 import ClickTracking from "@/components/landing/gps-tracking-uae/ClickTracking";
@@ -54,6 +55,7 @@ export default function GpsTrackingUaePage() {
   return (
     <>
       <ClickTracking page={LANDING_PAGE_ID} />
+      <LeadFormModal />
 
       <header className="topbar">
         <div className="wrap">
