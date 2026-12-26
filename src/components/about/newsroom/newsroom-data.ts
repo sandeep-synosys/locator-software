@@ -1128,7 +1128,7 @@ export const GALLERY_ITEMS: NewsItem[] = [
     id: 'gitex-2026-gallery',
     category: 'gallery',
     tag: 'Gallery',
-    title: 'GITEX GLOBAL 2026 Photo Gallery',
+    title: 'GITEX GLOBAL 2026',
     excerpt:
       'Moments from LOCATOR’s stand H15-5 at GITEX GLOBAL 2026 in Dubai: live demos, conversations with fleet leaders and our team on the show floor.',
     // Same artwork and framing as the GITEX event card.
