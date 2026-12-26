@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import Image, { getImageProps } from 'next/image'
 import Link from 'next/link'
 import NewsroomRail from './NewsroomRail'
@@ -199,8 +200,32 @@ function HeroPicture({ item }: { item: NewsItem & { mobileImage: string } }) {
   )
 }
 
-export default function NewsroomBoard() {
-  const [tab, setTab] = useState<Tab>('all')
+// The open tab is kept in the query string (?tab=blog). The server reads it
+// too, so a reload, a shared link or Back from an article renders that tab
+// straight away. replaceState updates the address bar without adding a
+// history entry or reloading.
+const isTab = (value: string | null | undefined): value is Tab => !!value && TABS.some((t) => t.id === value)
+
+function rememberTab(next: Tab) {
+  const url = new URL(window.location.href)
+  if (next === 'all') url.searchParams.delete('tab')
+  else url.searchParams.set('tab', next)
+  // An in-page #newsroom-<tab> link has done its job once the tab is in ?tab=.
+  if (isTab(url.hash.replace(/^#newsroom-/, ''))) url.hash = ''
+  if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url)
+}
+
+export default function NewsroomBoard({ initialTab }: { initialTab?: string }) {
+  // The live URL first: after a client-side Back it is the source of truth.
+  const searchParams = useSearchParams()
+  const [tab, setTab] = useState<Tab>(() => {
+    const fromUrl = searchParams.get('tab')
+    return isTab(fromUrl) ? fromUrl : isTab(initialTab) ? initialTab : 'all'
+  })
+  const selectTab = (next: Tab) => {
+    setTab(next)
+    rememberTab(next)
+  }
   // Set when another section (or a #video-… link) asks to open a video. A new
   // object each time, so NewsroomWatch reacts even to the same video twice.
   const [watchRequest, setWatchRequest] = useState<WatchRequest | null>(null)
@@ -208,6 +233,8 @@ export default function NewsroomBoard() {
   useEffect(() => {
     const open = (request: WatchRequest, scroll: boolean) => {
       setTab('videos')
+      // A #video-… link keeps its own URL; otherwise remember the Videos tab.
+      if (!parseVideoHash(window.location.hash)) rememberTab('videos')
       setWatchRequest({ ...request })
       if (scroll) {
         requestAnimationFrame(() => document.getElementById('newsroom-feed')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
@@ -221,11 +248,13 @@ export default function NewsroomBoard() {
     }
     const onWatch = (e: Event) => open((e as CustomEvent<WatchRequest>).detail ?? { play: false }, true)
     const onHashChange = () => fromHash(true)
-    // #newsroom-social, #newsroom-media … (View All links) open that tab.
+    // #newsroom-social, #newsroom-media … (View All links, older shared links)
+    // open that tab, scroll to it, and move it into ?tab=.
     const tabFromHash = (scroll: boolean) => {
       const id = window.location.hash.replace(/^#newsroom-/, '')
-      if (id === window.location.hash || !TABS.some((t) => t.id === id)) return
-      setTab(id as Tab)
+      if (id === window.location.hash || !isTab(id)) return
+      setTab(id)
+      rememberTab(id)
       if (scroll) requestAnimationFrame(() => document.getElementById('newsroom-feed')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
     }
     const onTabHash = () => tabFromHash(true)
@@ -541,7 +570,7 @@ export default function NewsroomBoard() {
               aria-selected={tab === t.id}
               className="nrb-tab"
               onClick={() => {
-                setTab(t.id)
+                selectTab(t.id)
                 setWatchRequest(null)
               }}
             >
@@ -604,7 +633,7 @@ export default function NewsroomBoard() {
                   <div className="nrb-panel">
                     <div className="nrb-panel-head">
                       <h3>Latest Product Updates</h3>
-                      <button type="button" style={{ all: 'unset', cursor: 'pointer', fontSize: 'var(--f-12)', fontWeight: 700, color: '#1360ee' }} onClick={() => setTab('product')}>
+                      <button type="button" style={{ all: 'unset', cursor: 'pointer', fontSize: 'var(--f-12)', fontWeight: 700, color: '#1360ee' }} onClick={() => selectTab('product')}>
                         View All →
                       </button>
                     </div>
@@ -629,7 +658,7 @@ export default function NewsroomBoard() {
                   <div className="nrb-panel">
                     <div className="nrb-panel-head">
                       <h3>Upcoming Events</h3>
-                      <button type="button" style={{ all: 'unset', cursor: 'pointer', fontSize: 'var(--f-12)', fontWeight: 700, color: '#1360ee' }} onClick={() => setTab('events')}>
+                      <button type="button" style={{ all: 'unset', cursor: 'pointer', fontSize: 'var(--f-12)', fontWeight: 700, color: '#1360ee' }} onClick={() => selectTab('events')}>
                         View All →
                       </button>
                     </div>
