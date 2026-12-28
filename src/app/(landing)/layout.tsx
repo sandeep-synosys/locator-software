@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { siteConfig } from "@/config/site";
 import StyledJsxRegistry from "../StyledJsxRegistry";
+import Script from "next/script";
 
 // Root layout for the paid-ads landing pages (/gps-tracking-uae and later
 // campaign pages). It is a separate root layout on purpose: none of the main
@@ -60,6 +61,37 @@ export default function LandingLayout({ children }: Readonly<{ children: React.R
             />
           </noscript>
         )}
+        {isProd && (
+  <>
+    <Script
+      src="https://www.googletagmanager.com/gtag/js?id=AW-778455947"
+      strategy="afterInteractive"
+    />
+    <Script id="google-ads-conversion" strategy="afterInteractive">
+      {`
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'AW-778455947');
+
+        function gtag_report_conversion(url) {
+          var callback = function () {
+            if (typeof(url) != 'undefined') {
+              window.location = url;
+            }
+          };
+          gtag('event', 'conversion', {
+            'send_to': 'AW-778455947/Ah5KCKWf_9YdEIuXmfMC',
+            'value': 1.0,
+            'currency': 'AED',
+            'event_callback': callback
+          });
+          return false;
+        }
+      `}
+    </Script>
+  </>
+)}
         <StyledJsxRegistry>{children}</StyledJsxRegistry>
       </body>
     </html>
