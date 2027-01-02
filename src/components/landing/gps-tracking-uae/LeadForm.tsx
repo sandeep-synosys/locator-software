@@ -68,6 +68,8 @@ export default function LeadForm({ type, scope = "" }: { type: LeadType; scope?:
       utmMedium: attribution?.utm_medium,
       utmCampaign: attribution?.utm_campaign,
     });
+    // Google Ads form conversion (defined in the landing layout, live site only)
+    (window as unknown as { gtag_report_form?: () => void }).gtag_report_form?.();
   }, [state, attribution, type]);
 
   const v = state.values;

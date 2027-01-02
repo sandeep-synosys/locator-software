@@ -37,7 +37,11 @@ export const metadata: Metadata = {
   // Ad landing pages stay out of search results on every environment. Not
   // blocked in robots.txt: Google needs to crawl them to see this tag, and
   // AdsBot must reach them to review the ads.
-  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
+  robots: {
+    index: false,
+    follow: true,
+    googleBot: { index: false, follow: true },
+  },
 };
 
 export const viewport: Viewport = {
@@ -46,7 +50,9 @@ export const viewport: Viewport = {
   themeColor: "#1360ee",
 };
 
-export default function LandingLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function LandingLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={poppins.variable}>
       {isProd && <GoogleTagManager gtmId={GTM_ID} />}
@@ -62,36 +68,32 @@ export default function LandingLayout({ children }: Readonly<{ children: React.R
           </noscript>
         )}
         {isProd && (
-  <>
-    <Script
-      src="https://www.googletagmanager.com/gtag/js?id=AW-778455947"
-      strategy="afterInteractive"
-    />
-    <Script id="google-ads-conversion" strategy="afterInteractive">
-      {`
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'AW-778455947');
+          <>
+            <Script
+              src="https://www.googletagmanager.com/gtag/js?id=AW-778455947"
+              strategy="afterInteractive"
+            />
+            <Script id="google-ads-conversion" strategy="afterInteractive">
+              {`
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-778455947');
 
-        function gtag_report_conversion(url) {
-          var callback = function () {
-            if (typeof(url) != 'undefined') {
-              window.location = url;
-            }
-          };
-          gtag('event', 'conversion', {
-            'send_to': 'AW-778455947/Ah5KCKWf_9YdEIuXmfMC',
-            'value': 1.0,
-            'currency': 'AED',
-            'event_callback': callback
-          });
-          return false;
-        }
-      `}
-    </Script>
-  </>
-)}
+    function sendConversion(label) {
+      gtag('event', 'conversion', {
+        'send_to': 'AW-778455947/' + label,
+        'value': 1.0,
+        'currency': 'AED'
+      });
+    }
+    function gtag_report_call() { sendConversion('mh70CIiwg9cdEIuXmfMC'); }
+    function gtag_report_call() { sendConversion('Ah5KCKWf_9YdEIuXmfMC'); }
+    function gtag_report_form() { sendConversion('XIT3COuUgNcdEIuXmfMC'); }
+  `}
+            </Script>
+          </>
+        )}
         <StyledJsxRegistry>{children}</StyledJsxRegistry>
       </body>
     </html>

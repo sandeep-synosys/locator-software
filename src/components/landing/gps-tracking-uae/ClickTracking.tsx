@@ -14,9 +14,17 @@ export default function ClickTracking({ page }: { page: string }) {
         : link.classList.contains("js-whatsapp")
           ? "whatsapp_click"
           : "quote_cta_click";
-      const w = window as unknown as { dataLayer?: unknown[] };
+      const w = window as unknown as {
+        dataLayer?: unknown[];
+        gtag_report_call?: () => void;
+        gtag_report_whatsapp?: () => void;
+      };
       w.dataLayer = w.dataLayer || [];
       w.dataLayer.push({ event: name, landing_page_id: page });
+
+      // Google Ads conversions (defined in the landing layout, live site only)
+      if (name === "phone_click") w.gtag_report_call?.();
+      if (name === "whatsapp_click") w.gtag_report_whatsapp?.();
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
